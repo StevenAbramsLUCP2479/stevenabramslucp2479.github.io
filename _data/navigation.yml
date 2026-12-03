@@ -23,6 +23,9 @@ main:
   - title: "Presentations"
     url: /slides/
 
+  - title: "Education"
+    url: /education/
+
   - title: "Science Communication"
     url: /science-communication/
 
