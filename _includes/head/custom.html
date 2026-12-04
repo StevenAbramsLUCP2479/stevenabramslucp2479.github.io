@@ -20,3 +20,32 @@
 <meta name="theme-color" content="var(--global-bg-color)"/>
 
 <!-- end custom head snippets -->
+
+{% if page.url == "/education/" %}
+<style>
+  /* Keep the footer below both columns, including on short Education pages. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #main {
+    display: flow-root;
+    flex: 1 0 auto;
+    width: 100%;
+  }
+  #main .sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-top: 0;
+  }
+  .page__footer {
+    flex-shrink: 0;
+    float: none;
+  }
+</style>
+{% endif %}
