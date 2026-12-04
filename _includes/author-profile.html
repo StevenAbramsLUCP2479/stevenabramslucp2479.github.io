@@ -28,7 +28,9 @@
         <li class="author__desktop"><i class="fas fa-fw fa-location-dot icon-pad-right" aria-hidden="true"></i>{{ author.location }}</li>
       {% endif %}
       {% if author.employer %}
-        <li class="author__desktop"><i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i>{{ author.employer }}</li>
+        <li class="author__desktop author__affiliations">
+          <i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i><span style="display: inline-block; vertical-align: top; white-space: normal; max-width: calc(100% - 1.75em);">{% assign affiliations = author.employer | split: " & " %}{% for affiliation in affiliations %}{{ affiliation | strip | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span>
+        </li>
       {% endif %}
       {% if author.uri %}
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link icon-pad-right" aria-hidden="true"></i>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
