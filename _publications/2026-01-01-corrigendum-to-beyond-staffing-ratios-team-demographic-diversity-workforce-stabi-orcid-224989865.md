@@ -3,6 +3,7 @@ title: 'Corrigendum to “Beyond staffing ratios - team demographic diversity, w
   their effects on patient safety and workforce sustainability: A multi-country analysis” [Int. J. Nurs.
   Stud. 181 (2026) 105570]'
 category: manuscripts
+is_correction: true
 date: '2026-01-01'
 date_precision: year
 venue: International journal of nursing studies

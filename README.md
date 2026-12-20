@@ -16,6 +16,46 @@ https://stevenabramslucp2479.github.io
 
 ## Deployment
 
+### Preview publication statistics locally
+
+From the repository folder, run:
+
+```sh
+bundle exec jekyll serve --host 127.0.0.1 --port 4000 --strict_front_matter
+```
+
+Open http://127.0.0.1:4000/publications/ to review the statistics, annual chart,
+accessible counts table, and separate correction notices. Select a chart year to
+check the filtered journal list; **Clear filters** restores the full list.
+Stop the server with Ctrl+C. This only serves a local preview; it does not push
+or publish anything. If dependencies are missing, first run `bundle install`.
+
+The figures are computed from the publication collection on each Jekyll build.
+Journal records with `is_correction: true` remain accessible at their existing
+URLs but are excluded from the journal list, chart, totals and homepage highlights.
+They are listed separately on the Publications overview. Mark future correction
+notices with this same boolean field; the ORCID importer preserves it.
+Years follow each record's `date` field, including year-only dates. Do not change
+publication years solely to make them match an online-first or issue-year convention
+without checking the bibliographic source. The displayed generation date refers
+to the build, not a fresh ORCID check.
+
+After reviewing, inspect the changes, commit the intended files and push to main:
+
+```sh
+git status --short
+git diff
+# Stage only the files you have reviewed (including new files).
+git add <reviewed-file-paths>
+git commit -m "Add publication statistics and separate correction notices"
+git push origin main
+```
+
+Run these publishing commands from `main`; check with `git branch --show-current`.
+Replace `<reviewed-file-paths>` with the actual paths, not the literal placeholder.
+If the push is rejected because GitHub has newer commits, reconcile those changes
+and review again before pushing; do not force-push.
+
 GitHub Pages builds the site automatically from the `main` branch (root folder).
 The build is also checked on every push by the `.github/workflows/jekyll-build.yml`
 workflow.

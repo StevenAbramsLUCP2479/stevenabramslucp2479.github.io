@@ -7,6 +7,7 @@ author_profile: true
 
 <p><a href="{{ '/publications/' | relative_url }}">← Back to Publications</a></p>
 <p>Peer-reviewed journal publications. See <a href="{{ '/publications/preprints/' | relative_url }}">preprints</a> for manuscripts shared before journal publication.</p>
+<p>Correction notices are <a href="{{ '/publications/#corrections' | relative_url }}">listed separately</a> and excluded from this list and the <a href="{{ '/publications/#publication-statistics' | relative_url }}">publication statistics</a>.</p>
 <div class="site-actions">
   <a href="{{ site.author.googlescholar }}" class="btn">Google Scholar</a>
   <a href="{{ site.author.orcid }}" class="btn">ORCID</a>
@@ -30,7 +31,7 @@ author_profile: true
 <p id="pub-count" role="status" aria-live="polite" aria-atomic="true"></p>
 
 <div id="journal-publications">
-  {% assign journal_posts = site.publications | where: "category", "manuscripts" | sort: "date" | reverse %}
+  {% assign journal_posts = site.publications | where: "category", "manuscripts" | where_exp: "post", "post.is_correction != true" | sort: "date" | reverse %}
   {% for post in journal_posts %}
     {% include publication-card.html %}
   {% endfor %}

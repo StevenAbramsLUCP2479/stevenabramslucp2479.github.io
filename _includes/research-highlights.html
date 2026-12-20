@@ -1,4 +1,4 @@
-{% assign highlight_publications = site.publications | where: "category", "manuscripts" | sort: "date" | reverse %}
+{% assign highlight_publications = site.publications | where: "category", "manuscripts" | where_exp: "post", "post.is_correction != true" | sort: "date" | reverse %}
 {% if highlight_publications.size > 0 %}
 <section class="research-highlights" id="research-highlights" aria-labelledby="highlights-heading" aria-roledescription="carousel">
   <h2 id="highlights-heading">Research highlights</h2>

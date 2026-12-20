@@ -1,4 +1,48 @@
 /* Shared, responsive components for the academic portfolio. */
+.publication-statistics { margin: 2rem 0; }
+.publication-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.publication-totals > div {
+  border: 1px solid var(--global-dark-border-color);
+  border-top: 4px solid var(--global-link-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.publication-totals dt { font-size: .85em; font-weight: 600; }
+.publication-totals dd { margin: .5rem 0 0; font-size: 2rem; font-weight: 700; }
+.publication-totals dd span { display: block; font-size: .75rem; font-weight: 400; }
+.publication-chart { list-style: none; padding: 0; margin: 1rem 0; }
+.publication-chart li { margin: 0; padding: 0; }
+.publication-chart__row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .3rem .5rem;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none !important;
+}
+.publication-chart__row:hover .publication-chart__year { text-decoration: underline; }
+.publication-chart__track { display: block; border-left: 1px solid var(--global-dark-border-color); }
+.publication-chart__bar { display: block; height: 1.1rem; background: var(--global-link-color); border-radius: 0 3px 3px 0; }
+.publication-chart__count { text-align: right; font-weight: 600; }
+.publication-chart__partial { display: block; font-size: .65em; }
+.publication-statistics__table { margin: 1.5rem 0; }
+.publication-statistics__table summary { cursor: pointer; color: var(--global-link-color); }
+.publication-statistics__table table { width: 100%; margin-top: 1rem; }
+.publication-statistics__note { font-size: .8em; line-height: 1.6; }
+.publication-corrections li { margin-bottom: 1rem; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .publication-totals { grid-template-columns: 1fr; }
+  .publication-chart__row { grid-template-columns: 3.8rem minmax(0, 1fr) 1.5rem; gap: .5rem; }
+}
+
 :root {
   --global-link-color: #236779;
   --global-link-color-hover: #194b59;

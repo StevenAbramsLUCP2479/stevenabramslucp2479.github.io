@@ -36,6 +36,15 @@
   addOptions(year, Array.from(new Set(records.map(function (r) { return r.year; }))).sort().reverse());
   addOptions(topic, Array.from(new Set(records.reduce(function (all, r) { return all.concat(r.topics); }, []))).sort());
 
+  // Annual chart links open this list with the selected year already applied.
+  var requestedYear = new URLSearchParams(window.location.search).get('year');
+  if (requestedYear && /^\d{4}$/.test(requestedYear)) {
+    if (!records.some(function (record) { return record.year === requestedYear; })) {
+      addOptions(year, [requestedYear]);
+    }
+    year.value = requestedYear;
+  }
+
   function filter() {
     var terms = normalise(search.value.trim()).split(/\s+/).filter(Boolean);
     var visible = 0;
