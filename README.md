@@ -25,20 +25,25 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4000 --strict_front_matter
 ```
 
 Open http://127.0.0.1:4000/publications/ to review the statistics, annual chart,
-accessible counts table, and separate correction notices. Select a chart year to
-check the filtered journal list; **Clear filters** restores the full list.
+accessible counts table. The chart stacks journal publications, preprint records,
+dissertations, book chapters and conference papers by year. Selecting a journal
+segment opens the filtered journal list; **Clear filters** restores the full list.
+Corrections are listed at the bottom of the journal-publications subpage.
 Stop the server with Ctrl+C. This only serves a local preview; it does not push
 or publish anything. If dependencies are missing, first run `bundle install`.
 
 The figures are computed from the publication collection on each Jekyll build.
 Journal records with `is_correction: true` remain accessible at their existing
 URLs but are excluded from the journal list, chart, totals and homepage highlights.
-They are listed separately on the Publications overview. Mark future correction
+They are listed separately at the bottom of the journal-publications subpage. Mark future correction
 notices with this same boolean field; the ORCID importer preserves it.
 Years follow each record's `date` field, including year-only dates. Do not change
 publication years solely to make them match an online-first or issue-year convention
-without checking the bibliographic source. The displayed generation date refers
-to the build, not a fresh ORCID check.
+without checking the bibliographic source. The displayed listing date is the build date, not a fresh ORCID check.
+Preprint records are counted in their original year even when a journal version
+is also listed; the stack describes records rather than unique research studies.
+Dissertation chart data is maintained in `_data/publication_dissertations.yml`;
+category labels, colors and destinations are in `_data/publication_chart_categories.yml`.
 
 After reviewing, inspect the changes, commit the intended files and push to main:
 

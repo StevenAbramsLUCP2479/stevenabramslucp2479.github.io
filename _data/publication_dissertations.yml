@@ -1,0 +1,37 @@
+# Source: the own-doctorate and supervised/co-supervised sections of
+# _pages/publications-dissertations.html. Excludes examination-committee roles.
+- author: Steven Abrams
+  date: '2015-01-01'
+  category: own_dissertation
+  role: author
+  include_in_statistics: true
+- author: Levicatus Mugenyi
+  date: '2018-01-01'
+  category: dissertations
+  role: co-supervisor
+  include_in_statistics: true
+- author: Adelino Martins
+  date: '2022-01-01'
+  category: dissertations
+  role: supervisor
+  include_in_statistics: true
+- author: Julie Schenk
+  date: '2022-01-01'
+  category: dissertations
+  role: co-supervisor
+  include_in_statistics: true
+- author: Alfred Dusabimana
+  date: '2022-01-01'
+  category: dissertations
+  role: supervisor
+  include_in_statistics: true
+- author: Hamid Yimam Hassen
+  date: '2023-01-01'
+  category: dissertations
+  role: supervisor
+  include_in_statistics: true
+- author: Irene García-Fogeda
+  date: '2026-01-01'
+  category: dissertations
+  role: supervisor
+  include_in_statistics: true

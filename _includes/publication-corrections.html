@@ -1,0 +1,10 @@
+{% assign correction_notices = site.publications | where: "category", "manuscripts" | where: "is_correction", true | sort: "date" | reverse %}
+<section id="corrections" aria-labelledby="corrections-heading">
+  <h2 id="corrections-heading">Corrections and corrigenda ({{ correction_notices.size }})</h2>
+  <p>These notices are retained for transparency and are not counted as separate journal publications in the journal-publication totals.</p>
+  <ol class="publication-corrections">
+  {% for notice in correction_notices %}
+    <li><a href="{{ notice.url | relative_url }}">{{ notice.title }}</a><br><em>{{ notice.venue }}</em> · {{ notice.date | date: "%Y" }}{% if notice.doi %} · <a href="https://doi.org/{{ notice.doi }}">DOI</a>{% endif %}</li>
+  {% endfor %}
+  </ol>
+</section>

@@ -1,69 +1,87 @@
-{% assign all_journal_records = site.publications | where: "category", "manuscripts" %}
-{% assign counted_publications = all_journal_records | where_exp: "record", "record.is_correction != true" %}
-{% assign correction_notices = all_journal_records | where: "is_correction", true | sort: "date" | reverse %}
-{% assign book_chapters = site.publications | where: "category", "books" %}
-{% assign conference_contributions = site.publications | where: "category", "conferences" %}
-{% assign annual_groups = counted_publications | group_by_exp: "record", "record.date | date: '%Y'" | sort: "name" %}
-{% assign current_year = site.time | date: "%Y" %}
+{% assign journal_records = site.publications | where: "category", "manuscripts" | where_exp: "record", "record.is_correction != true" %}
+{% assign preprint_records = site.publications | where: "category", "preprints" %}
+{% assign book_records = site.publications | where: "category", "books" %}
+{% assign conference_records = site.publications | where: "category", "conferences" %}
+{% assign dissertation_records = site.data.publication_dissertations | where: "include_in_statistics", true %}
+{% assign supervised_dissertations = dissertation_records | where: "category", "dissertations" %}
+{% assign chart_records = journal_records | concat: preprint_records | concat: dissertation_records | concat: book_records | concat: conference_records %}
+{% assign annual_groups = chart_records | group_by_exp: "record", "record.date | date: '%Y'" | sort: "name" %}
 {% assign largest_count = 1 %}
 {% for group in annual_groups %}
   {% if group.items.size > largest_count %}{% assign largest_count = group.items.size %}{% endif %}
 {% endfor %}
+{% assign axis_max = largest_count | plus: 4 | divided_by: 5 | times: 5 %}
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
-  <h2 id="statistics-heading">Publications at a glance</h2>
-  <dl class="publication-totals">
-    <div><dt>Journal publications</dt><dd>{{ counted_publications.size }}<span>Excluding correction notices</span></dd></div>
-    <div><dt>Book chapters</dt><dd>{{ book_chapters.size }}</dd></div>
-    <div><dt>Conference contributions</dt><dd>{{ conference_contributions.size }}</dd></div>
-  </dl>
-  <h3 id="annual-heading">Journal publications authored or co-authored, by year</h3>
-  <p>Select a year to browse its publications.</p>
+  <h2 id="statistics-heading">Publication summary</h2>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations (my own PhD and {{ supervised_dissertations.size }} supervised/co-supervised PhDs), {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
+  <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
+  <h3 id="annual-heading">Publications by years</h3>
+  <ul class="publication-chart-legend" aria-label="Publication categories">
+    {% for category in site.data.publication_chart_categories %}
+    <li><span class="publication-chart-swatch" style="background: {{ category.color }}" aria-hidden="true"></span>{{ category.label }}</li>
+    {% endfor %}
+  </ul>
   {% if annual_groups.size > 0 %}
     {% assign first_year = annual_groups.first.name | plus: 0 %}
     {% assign last_year = annual_groups.last.name | plus: 0 %}
-    <ul class="publication-chart" aria-labelledby="annual-heading" aria-describedby="publication-counting-note">
-    {% for year_number in (first_year..last_year) %}
-      {% assign year_label = year_number | append: "" %}
-      {% assign year_group = annual_groups | where: "name", year_label | first %}
-      {% assign year_count = year_group.items.size | default: 0 %}
-      {% assign bar_width = year_count | times: 100.0 | divided_by: largest_count %}
-      <li>
-        <a class="publication-chart__row" href="{{ '/publications/articles/' | relative_url }}?year={{ year_number }}#publication-filters" aria-label="{{ year_number }}: {{ year_count }} journal publications{% if year_label == current_year %}, year to date{% endif %}">
-          <span class="publication-chart__year">{{ year_number }}{% if year_label == current_year %}<span class="publication-chart__partial">to date</span>{% endif %}</span>
-          <span class="publication-chart__track" aria-hidden="true"><span class="publication-chart__bar" style="width: {{ bar_width }}%"></span></span>
-          <span class="publication-chart__count">{{ year_count }}</span>
-        </a>
-      </li>
-    {% endfor %}
-    </ul>
+    {% assign year_count = last_year | minus: first_year | plus: 1 %}
+    {% assign column_width = 800.0 | divided_by: year_count %}
+    {% assign bar_width = column_width | times: 0.65 %}
+    <div class="publication-chart-scroll" tabindex="0" role="region" aria-label="Stacked barplot; scroll horizontally on smaller screens">
+    <svg class="publication-stacked-chart" viewBox="0 0 900 410" role="img" aria-labelledby="chart-title chart-description">
+      <title id="chart-title">Publications by years</title>
+      <desc id="chart-description">Stacked bars show annual counts by publication category. Years are on the horizontal axis and number of records on the vertical axis. Exact counts are available in the table below.</desc>
+      <text class="publication-chart-axis-title" x="65" y="18">Number of records</text>
+      {% assign tick_count = axis_max | divided_by: 5 %}
+      {% for tick in (0..tick_count) %}
+        {% assign tick_value = tick | times: 5 %}
+        {% assign tick_y = tick_value | times: 300.0 | divided_by: axis_max | times: -1 | plus: 340 %}
+        <line class="publication-chart-grid" x1="65" y1="{{ tick_y }}" x2="865" y2="{{ tick_y }}" />
+        <text class="publication-chart-tick" x="53" y="{{ tick_y | plus: 4 }}" text-anchor="end">{{ tick_value }}</text>
+      {% endfor %}
+      {% for year_number in (first_year..last_year) %}
+        {% assign year_label = year_number | append: "" %}
+        {% assign year_group = annual_groups | where: "name", year_label | first %}
+        {% assign x_center = forloop.index0 | times: column_width | plus: 65 %}
+        {% assign half_column = column_width | divided_by: 2.0 %}
+        {% assign x_center = x_center | plus: half_column %}
+        {% assign half_bar = bar_width | divided_by: 2.0 %}
+        {% assign bar_x = x_center | minus: half_bar %}
+        {% assign cumulative = 0 %}
+        {% for category in site.data.publication_chart_categories %}
+          {% assign category_records = year_group.items | where: "category", category.key %}
+          {% assign count = category_records.size | default: 0 %}
+          {% assign cumulative = cumulative | plus: count %}
+          {% assign segment_height = count | times: 300.0 | divided_by: axis_max %}
+          {% assign segment_y = cumulative | times: 300.0 | divided_by: axis_max | times: -1 | plus: 340 %}
+          {% if count > 0 %}
+          <a href="{{ category.url | relative_url }}{% if category.key == 'manuscripts' %}?year={{ year_number }}#publication-filters{% endif %}" aria-label="{{ year_number }}: {{ count }} {{ category.label | downcase }}">
+            <rect x="{{ bar_x }}" y="{{ segment_y }}" width="{{ bar_width }}" height="{{ segment_height }}" fill="{{ category.color }}" data-year="{{ year_number }}" data-category="{{ category.key }}" data-count="{{ count }}"><title>{{ year_number }} · {{ category.label }}: {{ count }}</title></rect>
+          </a>
+          {% endif %}
+        {% endfor %}
+        <text class="publication-chart-tick" x="{{ x_center }}" y="362" text-anchor="middle">{{ year_number }}</text>
+      {% endfor %}
+      <text class="publication-chart-axis-title" x="465" y="394" text-anchor="middle">Year</text>
+    </svg>
+    </div>
     <details class="publication-statistics__table">
       <summary>View annual counts as a table</summary>
+      <div class="publication-table-scroll">
       <table>
-        <caption>Journal publications excluding correction notices</caption>
-        <thead><tr><th scope="col">Year</th><th scope="col">Publications</th></tr></thead>
+        <caption>Publication records by year and category</caption>
+        <thead><tr><th scope="col">Year</th>{% for category in site.data.publication_chart_categories %}<th scope="col">{{ category.label }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for year_number in (first_year..last_year) %}
           {% assign year_label = year_number | append: "" %}
           {% assign year_group = annual_groups | where: "name", year_label | first %}
-          <tr><th scope="row">{{ year_number }}{% if year_label == current_year %} (to date){% endif %}</th><td>{{ year_group.items.size | default: 0 }}</td></tr>
+          <tr><th scope="row">{{ year_number }}</th>{% for category in site.data.publication_chart_categories %}{% assign category_records = year_group.items | where: "category", category.key %}<td>{{ category_records.size | default: 0 }}</td>{% endfor %}</tr>
         {% endfor %}
         </tbody>
-        <tfoot><tr><th scope="row">Total</th><td>{{ counted_publications.size }}</td></tr></tfoot>
+        <tfoot><tr><th scope="row">Total</th>{% for category in site.data.publication_chart_categories %}{% assign category_records = chart_records | where: "category", category.key %}<td>{{ category_records.size }}</td>{% endfor %}</tr></tfoot>
       </table>
+      </div>
     </details>
-  {% else %}
-    <p>No journal publications are currently listed.</p>
   {% endif %}
-  <p id="publication-counting-note" class="publication-statistics__note">Counts reflect publications listed on this website, grouped by the recorded publication year. Each co-authored article counts once. Correction notices, preprints and dissertations are excluded from the journal-publication total. The current year is incomplete. Figures generated from the website records on {{ site.time | date: "%d %B %Y" }}.</p>
-</section>
-
-<section id="corrections" aria-labelledby="corrections-heading">
-  <h2 id="corrections-heading">Corrections and corrigenda ({{ correction_notices.size }})</h2>
-  <p>These notices are retained for transparency and are not counted as separate journal publications above.</p>
-  <ol class="publication-corrections">
-  {% for notice in correction_notices %}
-    <li><a href="{{ notice.url | relative_url }}">{{ notice.title }}</a><br><em>{{ notice.venue }}</em> · {{ notice.date | date: "%Y" }}{% if notice.doi %} · <a href="https://doi.org/{{ notice.doi }}">DOI</a>{% endif %}</li>
-  {% endfor %}
-  </ol>
 </section>

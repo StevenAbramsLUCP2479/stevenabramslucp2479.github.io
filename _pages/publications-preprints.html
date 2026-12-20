@@ -16,6 +16,25 @@ author_profile: true
 </p>
 
 {% assign publications = site.publications | where: "category", "preprints" | sort: "date" | reverse %}
+{% assign published_preprints = publications | where_exp: "post", "post.published_version != nil" | where_exp: "post", "post.published_version != ''" %}
+{% assign unpublished_count = publications.size | minus: published_preprints.size %}
+
+<section aria-labelledby="unpublished-preprints">
+  <h2 id="unpublished-preprints">Not yet published ({{ unpublished_count }})</h2>
+  <p>Preprints for which no published journal version is currently recorded on this website.</p>
 {% for post in publications %}
-  {% include publication-card.html %}
+  {% if post.published_version == nil or post.published_version == '' %}
+    {% include publication-card.html heading_level="h3" %}
+  {% endif %}
 {% endfor %}
+{% if unpublished_count == 0 %}<p>No preprints in this category.</p>{% endif %}
+</section>
+
+<section aria-labelledby="published-preprints">
+  <h2 id="published-preprints">Published versions available ({{ published_preprints.size }})</h2>
+  <p>These preprints have since been published in journals. Follow the “Published version” link for the journal article.</p>
+{% for post in published_preprints %}
+  {% include publication-card.html heading_level="h3" %}
+{% endfor %}
+{% if published_preprints.size == 0 %}<p>No published versions are currently linked.</p>{% endif %}
+</section>

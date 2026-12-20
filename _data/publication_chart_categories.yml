@@ -1,0 +1,24 @@
+- key: manuscripts
+  label: Publications
+  color: "#0072B2"
+  url: /publications/articles/
+- key: preprints
+  label: Preprints
+  color: "#E69F00"
+  url: /publications/preprints/
+- key: own_dissertation
+  label: My PhD dissertation
+  color: "#56B4E9"
+  url: /publications/dissertations/
+- key: dissertations
+  label: Supervised/co-supervised PhDs
+  color: "#009E73"
+  url: /publications/dissertations/
+- key: books
+  label: Book chapters
+  color: "#CC79A7"
+  url: /publications/book-chapters/
+- key: conferences
+  label: Conference papers
+  color: "#D55E00"
+  url: /publications/conference-papers/
