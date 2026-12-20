@@ -1,5 +1,5 @@
-# Source: the own-doctorate and supervised/co-supervised sections of
-# _pages/publications-dissertations.html. Excludes examination-committee roles.
+# Source: the own-doctorate and supervision/research-involvement sections of
+# _pages/publications-dissertations.html. Excludes examination-only roles.
 - author: Steven Abrams
   date: '2015-01-01'
   category: own_dissertation
@@ -34,4 +34,10 @@
   date: '2026-01-01'
   category: dissertations
   role: supervisor
+  include_in_statistics: true
+- author: Mai Phuong Thao Tran
+  date: '2020-01-01'
+  category: dissertations
+  role: internal doctoral committee member
+  source: https://documentserver.uhasselt.be/handle/1942/31930
   include_in_statistics: true

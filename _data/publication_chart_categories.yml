@@ -11,7 +11,7 @@
   color: "#56B4E9"
   url: /publications/dissertations/
 - key: dissertations
-  label: Supervised/co-supervised PhDs
+  label: PhDs with supervision or research involvement
   color: "#009E73"
   url: /publications/dissertations/
 - key: books

@@ -3,7 +3,10 @@
 {% assign book_records = site.publications | where: "category", "books" %}
 {% assign conference_records = site.publications | where: "category", "conferences" %}
 {% assign dissertation_records = site.data.publication_dissertations | where: "include_in_statistics", true %}
-{% assign supervised_dissertations = dissertation_records | where: "category", "dissertations" %}
+{% assign supervised_dissertations = dissertation_records | where: "role", "supervisor" %}
+{% assign co_supervised_dissertations = dissertation_records | where: "role", "co-supervisor" %}
+{% assign supervised_dissertations = supervised_dissertations | concat: co_supervised_dissertations %}
+{% assign committee_dissertations = dissertation_records | where: "role", "internal doctoral committee member" %}
 {% assign chart_records = journal_records | concat: preprint_records | concat: dissertation_records | concat: book_records | concat: conference_records %}
 {% assign annual_groups = chart_records | group_by_exp: "record", "record.date | date: '%Y'" | sort: "name" %}
 {% assign largest_count = 1 %}
@@ -14,7 +17,7 @@
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
   <h2 id="statistics-heading">Publication summary</h2>
-  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations (my own PhD and {{ supervised_dissertations.size }} supervised/co-supervised PhDs), {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations (my own PhD and {{ supervised_dissertations.size }} supervised/co-supervised PhDs{% if committee_dissertations.size > 0 %}, and {{ committee_dissertations.size }} with substantive research involvement as an internal doctoral committee member{% endif %}), {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
   <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
   <h3 id="annual-heading">Publications by years</h3>
   <ul class="publication-chart-legend" aria-label="Publication categories">
