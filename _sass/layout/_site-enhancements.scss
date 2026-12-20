@@ -11,15 +11,12 @@
 }
 .publication-chart-legend li { display: flex; align-items: center; gap: .4rem; }
 .publication-chart-swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 2px; }
-.publication-chart-scroll, .publication-table-scroll { overflow-x: auto; }
+.publication-chart-scroll { overflow-x: auto; }
 .publication-stacked-chart { display: block; width: 100%; min-width: 700px; height: auto; }
 .publication-chart-tick { fill: var(--global-text-color); font-size: 13px; }
 .publication-chart-axis-title { fill: var(--global-text-color); font-size: 15px; }
 .publication-chart-grid { stroke: var(--global-dark-border-color); stroke-width: 1; }
 .publication-stacked-chart a:hover rect, .publication-stacked-chart a:focus rect { stroke: var(--global-text-color); stroke-width: 2; }
-.publication-statistics__table { margin: 1.5rem 0; }
-.publication-statistics__table summary { cursor: pointer; color: var(--global-link-color); }
-.publication-statistics__table table { width: 100%; margin-top: 1rem; }
 .publication-corrections li { margin-bottom: 1rem; overflow-wrap: anywhere; }
 
 :root {

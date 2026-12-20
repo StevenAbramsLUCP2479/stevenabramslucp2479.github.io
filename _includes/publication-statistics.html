@@ -3,10 +3,6 @@
 {% assign book_records = site.publications | where: "category", "books" %}
 {% assign conference_records = site.publications | where: "category", "conferences" %}
 {% assign dissertation_records = site.data.publication_dissertations | where: "include_in_statistics", true %}
-{% assign supervised_dissertations = dissertation_records | where: "role", "supervisor" %}
-{% assign co_supervised_dissertations = dissertation_records | where: "role", "co-supervisor" %}
-{% assign supervised_dissertations = supervised_dissertations | concat: co_supervised_dissertations %}
-{% assign committee_dissertations = dissertation_records | where: "role", "internal doctoral committee member" %}
 {% assign chart_records = journal_records | concat: preprint_records | concat: dissertation_records | concat: book_records | concat: conference_records %}
 {% assign annual_groups = chart_records | group_by_exp: "record", "record.date | date: '%Y'" | sort: "name" %}
 {% assign largest_count = 1 %}
@@ -17,9 +13,10 @@
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
   <h2 id="statistics-heading">Publication summary</h2>
-  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations (my own PhD and {{ supervised_dissertations.size }} supervised/co-supervised PhDs{% if committee_dissertations.size > 0 %}, and {{ committee_dissertations.size }} with substantive research involvement as an internal doctoral committee member{% endif %}), {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
   <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
   <h3 id="annual-heading">Publications by years</h3>
+  <p class="publication-chart-help">Hover over a coloured bar segment to see its year, category and count.</p>
   <ul class="publication-chart-legend" aria-label="Publication categories">
     {% for category in site.data.publication_chart_categories %}
     <li><span class="publication-chart-swatch" style="background: {{ category.color }}" aria-hidden="true"></span>{{ category.label }}</li>
@@ -32,9 +29,9 @@
     {% assign column_width = 800.0 | divided_by: year_count %}
     {% assign bar_width = column_width | times: 0.65 %}
     <div class="publication-chart-scroll" tabindex="0" role="region" aria-label="Stacked barplot; scroll horizontally on smaller screens">
-    <svg class="publication-stacked-chart" viewBox="0 0 900 410" role="img" aria-labelledby="chart-title chart-description">
+    <svg class="publication-stacked-chart" viewBox="0 0 900 410" role="group" aria-labelledby="chart-title chart-description">
       <title id="chart-title">Publications by years</title>
-      <desc id="chart-description">Stacked bars show annual counts by publication category. Years are on the horizontal axis and number of records on the vertical axis. Exact counts are available in the table below.</desc>
+      <desc id="chart-description">Stacked bars show annual counts by publication category. Years are on the horizontal axis and number of records on the vertical axis. Hover over a coloured segment to see its year, category and count. Each segment is also a labelled link accessible by keyboard.</desc>
       <text class="publication-chart-axis-title" x="65" y="18">Number of records</text>
       {% assign tick_count = axis_max | divided_by: 5 %}
       {% for tick in (0..tick_count) %}
@@ -59,7 +56,7 @@
           {% assign segment_height = count | times: 300.0 | divided_by: axis_max %}
           {% assign segment_y = cumulative | times: 300.0 | divided_by: axis_max | times: -1 | plus: 340 %}
           {% if count > 0 %}
-          <a href="{{ category.url | relative_url }}{% if category.key == 'manuscripts' %}?year={{ year_number }}#publication-filters{% endif %}" aria-label="{{ year_number }}: {{ count }} {{ category.label | downcase }}">
+          <a href="{{ category.url | relative_url }}{% if category.key == 'manuscripts' %}?year={{ year_number }}#publication-filters{% endif %}" tabindex="0" aria-label="{{ year_number }}: {{ count }} {{ category.label | downcase }}">
             <rect x="{{ bar_x }}" y="{{ segment_y }}" width="{{ bar_width }}" height="{{ segment_height }}" fill="{{ category.color }}" data-year="{{ year_number }}" data-category="{{ category.key }}" data-count="{{ count }}"><title>{{ year_number }} · {{ category.label }}: {{ count }}</title></rect>
           </a>
           {% endif %}
@@ -69,22 +66,5 @@
       <text class="publication-chart-axis-title" x="465" y="394" text-anchor="middle">Year</text>
     </svg>
     </div>
-    <details class="publication-statistics__table">
-      <summary>View annual counts as a table</summary>
-      <div class="publication-table-scroll">
-      <table>
-        <caption>Publication records by year and category</caption>
-        <thead><tr><th scope="col">Year</th>{% for category in site.data.publication_chart_categories %}<th scope="col">{{ category.label }}</th>{% endfor %}</tr></thead>
-        <tbody>
-        {% for year_number in (first_year..last_year) %}
-          {% assign year_label = year_number | append: "" %}
-          {% assign year_group = annual_groups | where: "name", year_label | first %}
-          <tr><th scope="row">{{ year_number }}</th>{% for category in site.data.publication_chart_categories %}{% assign category_records = year_group.items | where: "category", category.key %}<td>{{ category_records.size | default: 0 }}</td>{% endfor %}</tr>
-        {% endfor %}
-        </tbody>
-        <tfoot><tr><th scope="row">Total</th>{% for category in site.data.publication_chart_categories %}{% assign category_records = chart_records | where: "category", category.key %}<td>{{ category_records.size }}</td>{% endfor %}</tr></tfoot>
-      </table>
-      </div>
-    </details>
   {% endif %}
 </section>

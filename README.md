@@ -24,8 +24,9 @@ From the repository folder, run:
 bundle exec jekyll serve --host 127.0.0.1 --port 4000 --strict_front_matter
 ```
 
-Open http://127.0.0.1:4000/publications/ to review the statistics, annual chart,
-accessible counts table. The chart stacks journal publications, preprint records,
+Open http://127.0.0.1:4000/publications/ to review the statistics and annual chart.
+Hover over a coloured bar segment to see its year, category and count; keyboard
+users can focus the labelled segment links. The chart stacks journal publications, preprint records,
 dissertations, book chapters and conference papers by year. Selecting a journal
 segment opens the filtered journal list; **Clear filters** restores the full list.
 Corrections are listed at the bottom of the journal-publications subpage.
