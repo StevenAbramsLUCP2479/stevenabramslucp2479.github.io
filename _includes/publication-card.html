@@ -1,7 +1,8 @@
 <article class="publication-card" data-publication data-year="{{ post.date | date: '%Y' }}" data-topics="{{ post.topics | join: '|' | escape }}">
   {% assign card_heading = include.heading_level | default: "h2" %}
   <{{ card_heading }}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ card_heading }}>
-  <p class="publication-card__meta"><em>{{ post.venue }}</em> · {{ post.date | date: '%Y' }}{% if post.category == 'preprints' %} · Preprint{% endif %}</p>
+  <p class="publication-card__meta"><em>{{ post.venue }}</em> · {% if post.category == 'accepted' %}Accepted{% if post.acceptance_year %} in {{ post.acceptance_year }}{% endif %}{% else %}{{ post.date | date: '%Y' }}{% if post.category == 'preprints' %} · Preprint{% elsif post.category == 'reports' %} · Report{% endif %}{% endif %}</p>
+  {% if post.acceptance_note %}<p>{{ post.acceptance_note }}</p>{% endif %}
   {% if post.topics %}<p class="publication-card__topics">{{ post.topics | join: ' · ' }}</p>{% endif %}
   <div class="publication-card__links">
     {% if post.doi %}<a href="https://doi.org/{{ post.doi }}">DOI</a>{% endif %}
@@ -9,6 +10,7 @@
     {% if post.codeurl %}<a href="{{ post.codeurl }}">Code</a>{% endif %}
     {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
     {% if post.published_version %}<a href="{{ post.published_version | relative_url }}">Published version</a>{% endif %}
+    {% if post.accepted_version %}<a href="{{ post.accepted_version | relative_url }}">Accepted paper details</a>{% endif %}
   </div>
   {% if post.citation %}
   <details class="publication-card__citation">

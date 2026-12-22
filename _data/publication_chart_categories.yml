@@ -22,3 +22,7 @@
   label: Conference papers
   color: "#D55E00"
   url: /publications/conference-papers/
+- key: additional
+  label: Additional publications
+  color: "#7A6F52"
+  url: /publications/additional/

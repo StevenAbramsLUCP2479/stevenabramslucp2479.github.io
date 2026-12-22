@@ -27,7 +27,7 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4000 --strict_front_matter
 Open http://127.0.0.1:4000/publications/ to review the statistics and annual chart.
 Hover over a coloured bar segment to see its year, category and count; keyboard
 users can focus the labelled segment links. The chart stacks journal publications, preprint records,
-dissertations, book chapters and conference papers by year. Selecting a journal
+dissertations, book chapters, conference papers and additional publications by year. Selecting a journal
 segment opens the filtered journal list; **Clear filters** restores the full list.
 Corrections are listed at the bottom of the journal-publications subpage.
 Stop the server with Ctrl+C. This only serves a local preview; it does not push
@@ -43,6 +43,19 @@ publication years solely to make them match an online-first or issue-year conven
 without checking the bibliographic source. The displayed listing date is the build date, not a fresh ORCID check.
 Preprint records are counted in their original year even when a journal version
 is also listed; the stack describes records rather than unique research studies.
+Professional and outreach articles use `category: additional`. Technical reports
+use `category: reports` and appear below them on the Additional Publications page;
+reports and collective resource links are not included in the chart or article totals.
+Accepted papers use `category: accepted` and `acceptance_year`, without a publication
+date. They appear in a separate section of the journal page and are excluded from
+published-article statistics and homepage highlights. A preprint can link to one
+through `accepted_version`; use `published_version` only when publication is confirmed.
+On publication, update the accepted record's category, date, DOI and citation,
+retain its permalink, and change the corresponding preprint link to `published_version`.
+Gozzi's preprint remains counted in its original 2025 posting year, despite its
+2026 revision and acceptance. Tadesse's needs-assessment paper uses its version-of-record
+date (28 January 2026) and citation year (2026), retaining 26 December 2025 as
+`online_first_date`.
 Dissertation chart data is maintained in `_data/publication_dissertations.yml`;
 category labels, colors and destinations are in `_data/publication_chart_categories.yml`.
 

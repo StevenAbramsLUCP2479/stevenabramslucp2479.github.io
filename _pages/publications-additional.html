@@ -1,0 +1,24 @@
+---
+layout: archive
+title: "Additional Publications"
+permalink: /publications/additional/
+author_profile: true
+---
+
+<p><a href="{{ '/publications/' | relative_url }}">← Back to Publications</a></p>
+<p>Professional and outreach articles. These form the “Additional publications” category in the publication summary and annual chart.</p>
+
+{% assign additional_posts = site.publications | where: "category", "additional" | sort: "date" | reverse %}
+{% for post in additional_posts %}
+  {% include publication-card.html %}
+{% endfor %}
+
+<section aria-labelledby="technical-reports">
+  <h2 id="technical-reports">Technical reports and research resources</h2>
+  <p>These resources are listed separately from the article counts in the summary and chart.</p>
+  {% assign reports = site.publications | where: "category", "reports" | sort: "date" | reverse %}
+  {% for post in reports %}
+    {% include publication-card.html heading_level="h3" %}
+  {% endfor %}
+  <p><a href="https://covid-en-wetenschap.github.io/">Blog posts, technical notes and RESTORE consortium reports</a>.</p>
+</section>

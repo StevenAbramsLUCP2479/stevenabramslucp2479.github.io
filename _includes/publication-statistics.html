@@ -2,8 +2,10 @@
 {% assign preprint_records = site.publications | where: "category", "preprints" %}
 {% assign book_records = site.publications | where: "category", "books" %}
 {% assign conference_records = site.publications | where: "category", "conferences" %}
+{% assign additional_records = site.publications | where: "category", "additional" %}
+{% assign accepted_records = site.publications | where: "category", "accepted" %}
 {% assign dissertation_records = site.data.publication_dissertations | where: "include_in_statistics", true %}
-{% assign chart_records = journal_records | concat: preprint_records | concat: dissertation_records | concat: book_records | concat: conference_records %}
+{% assign chart_records = journal_records | concat: preprint_records | concat: dissertation_records | concat: book_records | concat: conference_records | concat: additional_records %}
 {% assign annual_groups = chart_records | group_by_exp: "record", "record.date | date: '%Y'" | sort: "name" %}
 {% assign largest_count = 1 %}
 {% for group in annual_groups %}
@@ -13,7 +15,7 @@
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
   <h2 id="statistics-heading">Publication summary</h2>
-  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters and {{ conference_records.size }} conference papers.</p>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters, {{ conference_records.size }} conference papers and {{ additional_records.size }} additional publications. {% if accepted_records.size > 0 %}A further {{ accepted_records.size }} <a href="{{ '/publications/articles/#accepted-papers' | relative_url }}">accepted papers</a> await final publication details and are not included in the chart.{% endif %}</p>
   <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
   <h3 id="annual-heading">Publications by years</h3>
   <p class="publication-chart-help">Hover over a coloured bar segment to see its year, category and count.</p>
