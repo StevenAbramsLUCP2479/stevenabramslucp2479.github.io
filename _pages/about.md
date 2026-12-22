@@ -15,7 +15,7 @@ For institutional information, see my [UHasselt profile](https://www.uhasselt.be
 
 For more information about research conducted within SIMID, please consult [www.simid.be](https://www.simid.be).
 
-[Contact me]({{ '/contact/' | relative_url }}) · [Download my CV (PDF)]({{ '/files/cv_steven_abrams.pdf' | relative_url }})
+[Contact me]({{ '/contact/' | relative_url }}) · [Download my CV (PDF)]({{ '/files/cv_steven_abrams.pdf?v=7c435ad9eb10' | relative_url }})
 
 <h2>Family</h2>
 

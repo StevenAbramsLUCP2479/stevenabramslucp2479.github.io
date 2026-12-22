@@ -28,4 +28,4 @@ Global Health Institute · Department of Family Medicine and Population Health
 
 For a research or supervision enquiry, a short description of your question, background and relevant project is helpful. For talks or workshops, please include the audience, topic and proposed date.
 
-[Download my CV (PDF)]({{ '/files/cv_steven_abrams.pdf' | relative_url }}) · [Browse research projects]({{ '/projects/' | relative_url }})
+[Download my CV (PDF)]({{ '/files/cv_steven_abrams.pdf?v=7c435ad9eb10' | relative_url }}) · [Browse research projects]({{ '/projects/' | relative_url }})
