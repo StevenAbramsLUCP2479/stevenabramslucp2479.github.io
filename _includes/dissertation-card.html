@@ -1,0 +1,4 @@
+{% assign dissertation = site.data.publication_dissertations | where: "author", include.author | first %}
+<div{% if dissertation.include_in_statistics %} data-counted-dissertation data-category="{{ dissertation.category }}" data-year="{{ dissertation.date | date: '%Y' }}"{% endif %}>
+{{ dissertation.display_html }}
+</div>

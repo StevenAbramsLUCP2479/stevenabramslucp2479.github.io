@@ -15,7 +15,7 @@ author_profile: true
   Contributions to scientific books and reference works.
 </p>
 
-{% assign publications = site.publications | where: "category", "books" | sort: "date" | reverse %}
-{% for post in publications %}
+{% include publication-records.html %}
+{% for post in book_records %}
   {% include publication-card.html %}
 {% endfor %}

@@ -40,7 +40,9 @@ jobs:
           ruby-version: '3.2'
           bundler-cache: true
       - name: Validate updated website
-        run: bundle exec jekyll build --strict_front_matter
+        run: |
+          bundle exec jekyll build --strict_front_matter
+          python scripts/check_publication_counts.py
         env:
           JEKYLL_ENV: production
       - name: Open or update publication review

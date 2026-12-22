@@ -19,7 +19,7 @@
   color: "#CC79A7"
   url: /publications/book-chapters/
 - key: conferences
-  label: Conference papers
+  label: Conference papers/abstracts
   color: "#D55E00"
   url: /publications/conference-papers/
 - key: additional

@@ -8,8 +8,8 @@ author_profile: true
 <p><a href="{{ '/publications/' | relative_url }}">← Back to Publications</a></p>
 <p>Professional and outreach articles. These form the “Additional publications” category in the publication summary and annual chart.</p>
 
-{% assign additional_posts = site.publications | where: "category", "additional" | sort: "date" | reverse %}
-{% for post in additional_posts %}
+{% include publication-records.html %}
+{% for post in additional_records %}
   {% include publication-card.html %}
 {% endfor %}
 

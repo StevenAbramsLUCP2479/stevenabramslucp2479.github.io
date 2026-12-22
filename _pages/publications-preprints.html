@@ -15,14 +15,14 @@ author_profile: true
   Research manuscripts shared before journal publication. Earlier versions are retained below, with links to published articles where identified.
 </p>
 
-{% assign publications = site.publications | where: "category", "preprints" | sort: "date" | reverse %}
-{% assign published_preprints = publications | where_exp: "post", "post.published_version != nil" | where_exp: "post", "post.published_version != ''" %}
-{% assign unpublished_count = publications.size | minus: published_preprints.size %}
+{% include publication-records.html %}
+{% assign published_preprints = preprint_records | where_exp: "post", "post.published_version != nil" | where_exp: "post", "post.published_version != ''" %}
+{% assign unpublished_count = preprint_records.size | minus: published_preprints.size %}
 
 <section aria-labelledby="unpublished-preprints">
   <h2 id="unpublished-preprints">Not yet published ({{ unpublished_count }})</h2>
   <p>Preprints for which no published journal version is currently recorded on this website.</p>
-{% for post in publications %}
+{% for post in preprint_records %}
   {% if post.published_version == nil or post.published_version == '' %}
     {% include publication-card.html heading_level="h3" %}
   {% endif %}

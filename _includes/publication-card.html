@@ -1,4 +1,4 @@
-<article class="publication-card" data-publication data-year="{{ post.date | date: '%Y' }}" data-topics="{{ post.topics | join: '|' | escape }}">
+<article class="publication-card" data-publication data-category="{{ post.category }}" data-year="{{ post.date | date: '%Y' }}" data-topics="{{ post.topics | join: '|' | escape }}">
   {% assign card_heading = include.heading_level | default: "h2" %}
   <{{ card_heading }}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ card_heading }}>
   <p class="publication-card__meta"><em>{{ post.venue }}</em> · {% if post.category == 'accepted' %}Accepted{% if post.acceptance_year %} in {{ post.acceptance_year }}{% endif %}{% else %}{{ post.date | date: '%Y' }}{% if post.category == 'preprints' %} · Preprint{% elsif post.category == 'reports' %} · Report{% endif %}{% endif %}</p>
