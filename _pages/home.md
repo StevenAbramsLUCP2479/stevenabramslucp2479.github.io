@@ -13,7 +13,7 @@ At **Hasselt University** and the **University of Antwerp**, my work focuses on 
   <a href="{{ '/publications/' | relative_url }}" class="btn">Publications</a>
   <a href="{{ '/projects/' | relative_url }}" class="btn">Research Projects</a>
   <a href="{{ '/slides/' | relative_url }}" class="btn">Presentations</a>
-  <a href="{{ '/files/cv_steven_abrams.pdf?v=7c435ad9eb10' | relative_url }}" class="btn" target="_blank" rel="noopener">Curriculum Vitae<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+  <a href="{{ '/files/cv_steven_abrams.pdf?v=88d3ca472146' | relative_url }}" class="btn" target="_blank" rel="noopener">Curriculum Vitae<span class="sr-only"> (PDF, opens in a new tab)</span></a>
 </nav>
 
 ## Research
