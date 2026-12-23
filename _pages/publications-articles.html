@@ -37,4 +37,14 @@ author_profile: true
   {% endfor %}
 </div>
 <p id="no-results" hidden>No publications match these filters. Try a broader search or clear the filters.</p>
+{% if accepted_records.size > 0 %}
+<section aria-labelledby="accepted-papers">
+  <h2 id="accepted-papers">Accepted papers ({{ accepted_records.size }})</h2>
+  <p>Accepted for publication.</p>
+  {% for post in accepted_records %}
+    {% include publication-card.html heading_level="h3" %}
+  {% endfor %}
+</section>
+{% endif %}
+{% include publication-corrections.html %}
 <script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

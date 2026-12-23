@@ -9,7 +9,7 @@
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
   <h2 id="statistics-heading">Publication summary</h2>
-  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters, {{ conference_records.size }} conference papers/abstracts and {{ additional_records.size }} additional publications. {% if accepted_records.size > 0 %}A further {{ accepted_records.size }} <a href="{{ '/publications/#accepted-papers' | relative_url }}">accepted papers</a> await final publication details, giving {{ published_and_accepted_count }} published or accepted journal papers in total. Accepted papers are not included in the chart.{% endif %}</p>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters, {{ conference_records.size }} conference papers/abstracts and {{ additional_records.size }} additional publications. {% if accepted_records.size > 0 %}A further {{ accepted_records.size }} <a href="{{ '/publications/articles/#accepted-papers' | relative_url }}">accepted papers</a> await final publication details, giving {{ published_and_accepted_count }} published or accepted journal papers in total. Accepted papers are not included in the chart.{% endif %}</p>
   <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
   <h3 id="annual-heading">Publications by years</h3>
   <p class="publication-chart-help">Hover over a coloured bar segment to see its year, category and count.</p>

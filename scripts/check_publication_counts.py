@@ -32,17 +32,24 @@ def check(root):
     summary = (root / 'publications/index.html').read_text()
     graph = Records()
     graph.feed(summary)
-    actual = Counter(graph.counts)
-    assert 'id="corrections"' in summary, "Corrections section missing from main page"
+    actual = Counter()
+    assert 'id="corrections"' not in summary, "Corrections section on main page"
+    assert 'id="accepted-papers"' not in summary, "Accepted section on main page"
+    assert not graph.counts, "Publication cards on main page"
     assert len(graph.urls) == len(set(graph.urls)), "Duplicate cards on main page"
     totals = Counter()
     for page in ['articles', 'preprints', 'book-chapters', 'conference-papers', 'additional', 'dissertations']:
         parsed = Records()
         page_html = (root / f'publications/{page}/index.html').read_text()
-        assert 'id="accepted-papers"' not in page_html, f'Accepted section on {page}'
-        assert 'id="corrections"' not in page_html, f'Corrections section on {page}'
         parsed.feed(page_html)
-        assert not any(category == 'accepted' for category, year in parsed.counts), f'Accepted cards on {page}'
+        if page == 'articles':
+            assert 'id="corrections"' in page_html, 'Corrections missing from journal page'
+            if any(category == 'accepted' for category, year in parsed.counts):
+                assert 'id="accepted-papers"' in page_html, 'Accepted section missing from journal page'
+        else:
+            assert 'id="accepted-papers"' not in page_html, f'Accepted section on {page}'
+            assert 'id="corrections"' not in page_html, f'Corrections section on {page}'
+            assert not any(category == 'accepted' for category, year in parsed.counts), f'Accepted cards on {page}'
         assert len(parsed.urls) == len(set(parsed.urls)), f'Duplicate cards on {page}'
         actual.update(parsed.counts)
     for (category, year), count in actual.items():
@@ -57,7 +64,6 @@ def check(root):
     assert match and int(match[1]) == totals['dissertations'] + totals['own_dissertation'], 'Dissertation summary mismatch'
     match = re.search(r'giving (\d+) published or accepted journal papers', summary)
     if totals['accepted']:
-        assert 'id="accepted-papers"' in summary, 'Accepted section missing from main page'
         assert match and int(match[1]) == totals['manuscripts'] + totals['accepted'], 'Accepted total mismatch'
     chart_categories = set(labels) | {'dissertations', 'own_dissertation'}
     expected = Counter({k: v for k, v in actual.items() if k[0] in chart_categories})
