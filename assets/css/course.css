@@ -1,0 +1,6 @@
+#course [hidden] { display: none !important; }
+#course-login { max-width: 32rem; padding: 1.5rem; background: #f3f5f6; border-radius: .4rem; }
+#course-password { width: 100%; margin: .5rem 0 1rem; }
+#course-folders details { margin: 1rem 0; border: 1px solid #d5dadd; border-radius: .4rem; padding: 1rem; }
+#course-folders summary { cursor: pointer; font-weight: bold; font-size: 1.1em; }
+#course-folders li { margin: .6rem 0; }

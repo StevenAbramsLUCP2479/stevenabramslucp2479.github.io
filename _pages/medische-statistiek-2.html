@@ -1,10 +1,24 @@
 ---
 layout: archive
-title: "Wetenschappelijke Vorming: Medische Statistiek 2"
+title: "Wetenschappelijke Vorming: Medische Statistiek 2"
 permalink: /education/medische-statistiek-2/
 author_profile: true
 ---
 
-<div lang="nl">
-  <p>Oefeningen worden weldra toegevoegd</p>
+<link rel="stylesheet" href="{{ '/assets/css/course.css' | relative_url }}">
+<div lang="nl" id="course" data-content="{{ '/assets/courses/medische-statistiek-2.json' | relative_url }}">
+  <p>Cursusmateriaal · Academiejaar 2026–2027</p>
+  <form id="course-login">
+    <p>Voer het cursuswachtwoord in om het materiaal te openen.</p>
+    <label for="course-password">Wachtwoord</label>
+    <input id="course-password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Open cursus</button>
+  </form>
+  <p id="course-status" role="status" aria-live="polite"></p>
+  <div id="course-content" hidden>
+    <button id="course-logout" class="btn" type="button">Vergrendelen</button>
+    <div id="course-folders"></div>
+  </div>
+  <noscript>Schakel JavaScript in om het beveiligde cursusmateriaal te openen.</noscript>
 </div>
+<script src="{{ '/assets/js/course.js' | relative_url }}" defer></script>
