@@ -6,7 +6,7 @@
   {% if post.topics %}<p class="publication-card__topics">{{ post.topics | join: ' · ' }}</p>{% endif %}
   <div class="publication-card__links">
     {% if post.doi %}<a href="https://doi.org/{{ post.doi }}">DOI</a>{% endif %}
-    {% if post.paperurl %}<a href="{{ post.paperurl }}">Full text</a>{% endif %}
+    {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.paperurl_label | default: "Full text" }}</a>{% endif %}
     {% if post.codeurl %}<a href="{{ post.codeurl }}">Code</a>{% endif %}
     {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
     {% if post.published_version %}<a href="{{ post.published_version | relative_url }}">Published version</a>{% endif %}

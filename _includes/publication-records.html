@@ -1,5 +1,5 @@
 {% comment %}Shared collections for summary, chart and publication subpages. Classify conference records as conferences, even when published in a journal supplement.{% endcomment %}
-{% assign journal_records = site.publications | where: "category", "manuscripts" | where_exp: "record", "record.is_correction != true" | where_exp: "record", "record.conference_contribution != true" | where_exp: "record", "record.conference_abstract != true" | sort: "date" | reverse %}
+{% assign journal_records = site.publications | where: "category", "manuscripts" | where_exp: "record", "record.is_correction != true" | where_exp: "record", "record.related_publication == nil" | where_exp: "record", "record.conference_contribution != true" | where_exp: "record", "record.conference_abstract != true" | sort: "date" | reverse %}
 {% assign preprint_records = site.publications | where: "category", "preprints" | sort: "date" | reverse %}
 {% assign book_records = site.publications | where: "category", "books" | sort: "date" | reverse %}
 {% assign conference_records = site.publications | where: "category", "conferences" | sort: "date" | reverse %}

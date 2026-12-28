@@ -10,7 +10,7 @@ citation: 'Barth, Nadine; Carstens, Gesa; Kozanli, Eva; Han , Wanda; Hermans, Li
   Torneri, Andrea. (2026). Population-level associations in the spread of co-circulating respiratory viruses:
   A multi-method statistical investigation using incidence data. <i>EPIDEMICS</i>.'
 doi: 10.1016/j.epidem.2026.100925
-paperurl: http://hdl.handle.net/1942/50045
+paperurl: https://hdl.handle.net/1942/50045
 collection: publications
 permalink: /publication/2026-01-01-population-level-associations-in-the-spread-of-co-circulating-respiratory-viruse-orcid-226995729/
 orcid_put_code: '226995729'

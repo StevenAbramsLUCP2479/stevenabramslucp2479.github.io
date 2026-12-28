@@ -10,7 +10,7 @@ citation: 'DE CLERCQ, Ben; VAN DYCK, Lieve; Verbrugghe, M; Schrijvers, G; Grosje
   Health Organization cardiovascular risk score: Sector-specific evidence from occupational health Examinations
   in Belgium (2019–2023). <i>Global health research and policy</i>.'
 doi: 10.1016/j.ghrp.2026.10.002
-paperurl: http://hdl.handle.net/1942/51063
+paperurl: https://hdl.handle.net/1942/51063
 collection: publications
 permalink: /publication/2026-01-01-cross-sectional-and-longitudinal-trends-in-the-world-health-organization-cardiov-orcid-235341022/
 orcid_put_code: '235341022'

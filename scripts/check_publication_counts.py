@@ -42,8 +42,8 @@ def check(root):
         parsed = Records()
         page_html = (root / f'publications/{page}/index.html').read_text()
         parsed.feed(page_html)
+        assert 'id="corrections"' not in page_html, f'Corrections section on {page}'
         if page == 'articles':
-            assert 'id="corrections"' in page_html, 'Corrections missing from journal page'
             if any(category == 'accepted' for category, year in parsed.counts):
                 assert 'id="accepted-papers"' in page_html, 'Accepted section missing from journal page'
         else:

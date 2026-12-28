@@ -43,6 +43,7 @@ jobs:
         run: |
           bundle exec jekyll build --strict_front_matter
           python scripts/check_publication_counts.py
+          python scripts/check_publication_links.py
         env:
           JEKYLL_ENV: production
       - name: Open or update publication review

@@ -3,6 +3,7 @@ title: 'Correction: Dusabimana et al. Surveillance for Onchocerciasis-Associated
 collection: publications
 category: manuscripts
 is_correction: true
+related_publication: /publication/2022-01-01-surveillance-for-onchocerciasis-associated-epilepsy-and-ov16-igg4-testing-of-chi/
 topics: ["Infectious diseases"]
 permalink: /publication/2022-01-01-correction-dusabimana-et-al-surveillance-for-onchocerciasis-associated-epilepsy/
 venue: 'Pathogens'
