@@ -1,6 +1,18 @@
-# Cursusmateriaal Medische Statistiek 2
+# Cursusmateriaal Medische Statistiek 1 en 2
 
-De cursuspagina staat op `/education/medische-statistiek-2/`.
+De beveiligde cursuspagina’s staan op `/education/medische-statistiek-1/` en
+`/education/medische-statistiek-2/`. Beide hebben dezelfde vier hoofdmappen en
+ondersteunen submappen. De oefeningenpagina’s staan los van het beveiligde
+cursusmateriaal; Medische Statistiek 2 toont daar voorlopig een beschikbaarheidsmelding.
+
+Voor Medische Statistiek 1:
+
+- `local/courses/medische-statistiek-1/Verwerkingsopdrachten/`
+- `local/courses/medische-statistiek-1/Slides/`
+- `local/courses/medische-statistiek-1/Voorbeeldexamens/`
+- `local/courses/medische-statistiek-1/Formularium/`
+
+Voor Medische Statistiek 2:
 Plaats bestanden in deze lokale mappen of in zelf aangemaakte submappen:
 
 - `local/courses/medische-statistiek-2/Verwerkingsopdrachten/`
@@ -20,7 +32,14 @@ links worden geweigerd.
 `local/` is uitgesloten van Git en Jekyll. Bewaar zelf een back-up van deze
 bronbestanden. Zet cursusbestanden niet in publieke mappen zoals `files/`.
 
-Voer na elke wijziging vanuit de websitemap uit:
+Voer na elke wijziging vanuit de websitemap het commando voor de betreffende cursus uit.
+Voor Medische Statistiek 1:
+
+```sh
+PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH ruby scripts/encrypt_course.rb medische-statistiek-1
+```
+
+Voor Medische Statistiek 2 (het bestaande commando blijft werken):
 
 ```sh
 PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH ruby scripts/encrypt_course.rb

@@ -7,7 +7,9 @@ require 'io/console'
 require 'fileutils'
 
 root = File.expand_path('..', __dir__)
-source = File.join(root, 'local/courses/medische-statistiek-2')
+course = ARGV.shift || 'medische-statistiek-2'
+abort 'Gebruik: ruby scripts/encrypt_course.rb [medische-statistiek-1|medische-statistiek-2]' unless ARGV.empty? && %w[medische-statistiek-1 medische-statistiek-2].include?(course)
+source = File.join(root, 'local/courses', course)
 names = %w[Verwerkingsopdrachten Slides Voorbeeldexamens Formularium]
 password = ENV['COURSE_PASSWORD']
 unless password
@@ -46,7 +48,7 @@ def count_files(folder)
 end
 
 # Reject links at each source ancestor before creating or reading directories.
-['local', 'local/courses', 'local/courses/medische-statistiek-2'].each do |relative|
+['local', 'local/courses', "local/courses/#{course}"].each do |relative|
   path = File.join(root, relative)
   abort "Symbolische links zijn niet toegestaan: #{path}" if File.symlink?(path)
 end
@@ -67,7 +69,7 @@ cipher.iv = iv
 cipher.auth_data = ''
 encrypted = cipher.update(JSON.generate({ folders: folders })) + cipher.final
 payload = { version: 1, iterations: iterations, salt: Base64.strict_encode64(salt), iv: Base64.strict_encode64(iv), data: Base64.strict_encode64(encrypted + cipher.auth_tag) }
-output = File.join(root, 'assets/courses/medische-statistiek-2.json')
+output = File.join(root, 'assets/courses', "#{course}.json")
 FileUtils.mkdir_p(File.dirname(output))
 File.write(output, JSON.generate(payload) + "\n")
 puts "Versleuteld: #{folders.sum { |folder| count_files(folder) }} bestanden in #{folders.length} hoofdmappen (inclusief submappen)."

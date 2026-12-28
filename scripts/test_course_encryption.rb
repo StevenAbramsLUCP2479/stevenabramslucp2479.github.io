@@ -67,6 +67,22 @@ class CourseEncryptionTest < Minitest::Test
     assert_raises(OpenSSL::Cipher::CipherError) { decrypt(payload, 'wrong-password') }
   end
 
+  def test_course_one_is_separate_and_does_not_replace_course_two
+    assert generate.last.success?
+    second_path = File.join(@root, 'assets/courses/medische-statistiek-2.json')
+    second_original = File.binread(second_path)
+    first_source = File.join(@root, 'local/courses/medische-statistiek-1')
+    FileUtils.cp_r(@source, first_source)
+    _, stderr, status = Open3.capture3({ 'COURSE_PASSWORD' => 'first-course-password' }, RbConfig.ruby, @script, 'medische-statistiek-1')
+    assert status.success?, stderr
+    first_payload = JSON.parse(File.read(File.join(@root, 'assets/courses/medische-statistiek-1.json')))
+    first = decrypt(first_payload, 'first-course-password')
+    assert_equal NAMES, first.fetch('folders').map { |folder| folder.fetch('name') }
+    assert_equal 'Antwoorden.pdf', first.fetch('folders').first.fetch('folders').first.fetch('folders').first.fetch('files').first.fetch('name')
+    assert_raises(OpenSSL::Cipher::CipherError) { decrypt(first_payload, 'test-password') }
+    assert_equal second_original, File.binread(second_path)
+  end
+
   def test_symlink_is_rejected_without_overwriting_bundle
     assert generate.last.success?
     output = File.join(@root, 'assets/courses/medische-statistiek-2.json')
