@@ -92,7 +92,7 @@ class CourseEncryptionTest < Minitest::Test
     assert status.success?, stderr
     payload = JSON.parse(File.read(File.join(@root, 'assets/courses', "#{slug}.json")))
     folders = decrypt(payload, 'english-course-password').fetch('folders')
-    assert_equal ['Introduction to R', 'Data Management', 'Assignments', 'Slides', 'Sample exams', 'Formula sheet'], folders.map { |f| f.fetch('name') }
+    assert_equal ['Introduction to R', 'Data Management'], folders.map { |f| f.fetch('name') }
     assert_raises(OpenSSL::Cipher::CipherError) { decrypt(payload, 'test-password') }
     assert_equal original, File.binread(second_path)
   end

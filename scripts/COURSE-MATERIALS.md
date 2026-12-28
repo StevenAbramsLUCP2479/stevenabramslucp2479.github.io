@@ -79,10 +79,6 @@ Plaats beschermd materiaal in de volgende lokale mappen; submappen worden onders
   - `Mock exam/`
   - `R theory/`
 - `local/courses/data-management-and-statistical-software/Data Management/`
-- `local/courses/data-management-and-statistical-software/Assignments/`
-- `local/courses/data-management-and-statistical-software/Slides/`
-- `local/courses/data-management-and-statistical-software/Sample exams/`
-- `local/courses/data-management-and-statistical-software/Formula sheet/`
 
 Werk de versleutelde bundel bij met het eigen cursuswachtwoord:
 

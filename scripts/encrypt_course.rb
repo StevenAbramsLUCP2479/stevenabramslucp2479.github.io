@@ -10,7 +10,7 @@ root = File.expand_path('..', __dir__)
 course = ARGV.shift || 'medische-statistiek-2'
 abort 'Gebruik: ruby scripts/encrypt_course.rb [medische-statistiek-1|medische-statistiek-2|data-management-and-statistical-software]' unless ARGV.empty? && %w[medische-statistiek-1 medische-statistiek-2 data-management-and-statistical-software].include?(course)
 source = File.join(root, 'local/courses', course)
-names = course == 'data-management-and-statistical-software' ? ['Introduction to R', 'Data Management', 'Assignments', 'Slides', 'Sample exams', 'Formula sheet'] : %w[Verwerkingsopdrachten Slides Voorbeeldexamens Formularium]
+names = course == 'data-management-and-statistical-software' ? ['Introduction to R', 'Data Management'] : %w[Verwerkingsopdrachten Slides Voorbeeldexamens Formularium]
 password = ENV['COURSE_PASSWORD']
 unless password
   abort 'Run in a terminal to enter the course password.' unless $stdin.tty?
