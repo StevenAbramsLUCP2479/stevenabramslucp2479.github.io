@@ -9,4 +9,4 @@ redirect_from:
 
 {% include base_path %}
 
-My CV can be viewed [here]({{ base_path }}/files/cv_steven_abrams.pdf?v=88d3ca472146){:target="_blank"} (opens in a new page), or downloaded [here]({{ base_path }}/files/cv_steven_abrams.pdf?v=88d3ca472146).
+My CV can be viewed [here]({{ base_path }}/files/cv_steven_abrams.pdf?v=9a8273ec9b8f){:target="_blank"} (opens in a new page), or downloaded [here]({{ base_path }}/files/cv_steven_abrams.pdf?v=9a8273ec9b8f).
