@@ -9,7 +9,7 @@
 
 <section id="publication-statistics" class="publication-statistics" aria-labelledby="statistics-heading">
   <h2 id="statistics-heading">Publication summary</h2>
-  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters, {{ conference_records.size }} conference papers/abstracts and {{ additional_records.size }} additional publications. {% if accepted_records.size > 0 %}A further {{ accepted_records.size }} <a href="{{ '/publications/articles/#accepted-papers' | relative_url }}">accepted papers</a> await final publication details and details are therefore provided separately, giving a total of {{ published_and_accepted_count }} published or accepted journal papers. Note that accepted papers are not included in the chart below.{% endif %}</p>
+  <p>The website lists {{ journal_records.size }} journal publications, {{ preprint_records.size }} preprints, {{ dissertation_records.size }} dissertations, {{ book_records.size }} book chapters, {{ conference_records.size }} conference papers/abstracts and {{ additional_records.size }} additional publications. {% if accepted_records.size > 0 %}A further {{ accepted_records.size }} <a href="{{ '/publications/articles/?status=accepted#accepted-papers' | relative_url }}">accepted papers</a> await final publication details and details are therefore provided separately, giving a total of {{ published_and_accepted_count }} published or accepted journal papers. Note that accepted papers are not included in the chart below.{% endif %}</p>
   <p>Publications listed through {{ site.time | date: "%d %B %Y" }}.</p>
   <h3 id="annual-heading">Publications by years</h3>
   <p class="publication-chart-help">Hover over a coloured bar segment to see its year, category and count.</p>
@@ -52,7 +52,7 @@
           {% assign segment_height = count | times: 300.0 | divided_by: axis_max %}
           {% assign segment_y = cumulative | times: 300.0 | divided_by: axis_max | times: -1 | plus: 340 %}
           {% if count > 0 %}
-          <a href="{{ category.url | relative_url }}{% if category.key == 'manuscripts' %}?year={{ year_number }}#publication-filters{% endif %}" tabindex="0" aria-label="{{ year_number }}: {{ count }} {{ category.label | downcase }}">
+          <a href="{{ category.url | relative_url }}{% if category.key == 'manuscripts' %}?year={{ year_number }}&amp;status=published#publication-filters{% endif %}" tabindex="0" aria-label="{{ year_number }}: {{ count }} {{ category.label | downcase }}">
             <rect x="{{ bar_x }}" y="{{ segment_y }}" width="{{ bar_width }}" height="{{ segment_height }}" fill="{{ category.color }}" data-year="{{ year_number }}" data-category="{{ category.key }}" data-count="{{ count }}"><title>{{ year_number }} · {{ category.label }}: {{ count }}</title></rect>
           </a>
           {% endif %}

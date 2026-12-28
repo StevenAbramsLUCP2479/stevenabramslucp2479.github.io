@@ -17,19 +17,27 @@ author_profile: true
 <div id="publication-filters" class="publication-filters" hidden>
   <div class="publication-filters__search">
     <label for="pub-search">Search publications</label>
-    <input type="search" id="pub-search" placeholder="Title, author, journal or keyword" aria-controls="journal-publications">
+    <input type="search" id="pub-search" placeholder="Title, author, journal or keyword" aria-controls="journal-publications accepted-publications">
   </div>
   <div>
-    <label for="pub-year">Year</label>
-    <select id="pub-year" aria-controls="journal-publications"><option value="">All years</option></select>
+    <label for="pub-year">Year (publication / acceptance)</label>
+    <select id="pub-year" aria-controls="journal-publications accepted-publications"><option value="">All years</option></select>
   </div>
   <div>
     <label for="pub-topic">Topic</label>
-    <select id="pub-topic" aria-controls="journal-publications"><option value="">All topics</option></select>
+    <select id="pub-topic" aria-controls="journal-publications accepted-publications"><option value="">All topics</option></select>
+  </div>
+  <div>
+    <label for="pub-status">Publication status</label>
+    <select id="pub-status" aria-controls="journal-publications accepted-publications">
+      <option value="">All statuses</option>
+      <option value="published">Published</option>
+      <option value="accepted">Accepted</option>
+    </select>
   </div>
   <button type="button" id="pub-reset" class="btn">Clear filters</button>
 </div>
-<p id="pub-count" role="status" aria-live="polite" aria-atomic="true">{{ journal_records.size }} published journal publications</p>
+<p id="pub-count" role="status" aria-live="polite" aria-atomic="true">{{ journal_records.size }} published journal publications{% if accepted_records.size > 0 %} and {{ accepted_records.size }} accepted papers{% endif %}</p>
 
 <div id="journal-publications">
   {% for post in journal_records %}
@@ -38,8 +46,8 @@ author_profile: true
 </div>
 <p id="no-results" hidden>No publications match these filters. Try a broader search or clear the filters.</p>
 {% if accepted_records.size > 0 %}
-<section aria-labelledby="accepted-papers">
-  <h2 id="accepted-papers">Accepted papers ({{ accepted_records.size }})</h2>
+<section id="accepted-publications" aria-labelledby="accepted-papers">
+  <h2 id="accepted-papers">Accepted papers (<span id="accepted-count">{{ accepted_records.size }}</span>)</h2>
   <p>Accepted for publication.</p>
   {% for post in accepted_records %}
     {% include publication-card.html heading_level="h3" %}

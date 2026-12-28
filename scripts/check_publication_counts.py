@@ -62,7 +62,7 @@ def check(root):
         assert match and int(match[1]) == totals[category], f'Summary mismatch: {category}'
     match = re.search(r'(\d+) dissertations', summary)
     assert match and int(match[1]) == totals['dissertations'] + totals['own_dissertation'], 'Dissertation summary mismatch'
-    match = re.search(r'giving (\d+) published or accepted journal papers', summary)
+    match = re.search(r'giving (?:a total of )?(\d+) published or accepted journal papers', summary)
     if totals['accepted']:
         assert match and int(match[1]) == totals['manuscripts'] + totals['accepted'], 'Accepted total mismatch'
     chart_categories = set(labels) | {'dissertations', 'own_dissertation'}
