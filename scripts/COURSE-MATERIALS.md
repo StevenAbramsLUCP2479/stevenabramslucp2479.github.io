@@ -65,3 +65,27 @@ met AES-256-GCM en een via PBKDF2-SHA256 afgeleide sleutel. De browser bewaart h
 wachtwoord niet. Een openbare cursuscode met academiejaar is een voorspelbaar
 wachtwoord; gebruik deze aanpak niet voor vertrouwelijke gegevens of geheime
 examenvragen. Gedownloade bestanden kunnen door deelnemers worden gedeeld.
+
+## Data Management and Statistical Software
+
+De Engelstalige cursus staat op `/education/data-management-and-statistical-software/`.
+De oefeningenpagina op `/education/data-management-and-statistical-software/exercises/`
+is openbaar en toont voorlopig een beschikbaarheidsmelding.
+
+Plaats beschermd materiaal in de volgende lokale mappen; submappen worden ondersteund:
+
+- `local/courses/data-management-and-statistical-software/Introduction to R/`
+  - `R practical sessions/`
+  - `Mock exam/`
+  - `R theory/`
+- `local/courses/data-management-and-statistical-software/Data Management/`
+- `local/courses/data-management-and-statistical-software/Assignments/`
+- `local/courses/data-management-and-statistical-software/Slides/`
+- `local/courses/data-management-and-statistical-software/Sample exams/`
+- `local/courses/data-management-and-statistical-software/Formula sheet/`
+
+Werk de versleutelde bundel bij met het eigen cursuswachtwoord:
+
+```sh
+PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH ruby scripts/encrypt_course.rb data-management-and-statistical-software
+```

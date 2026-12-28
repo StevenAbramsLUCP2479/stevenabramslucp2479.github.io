@@ -83,6 +83,20 @@ class CourseEncryptionTest < Minitest::Test
     assert_equal second_original, File.binread(second_path)
   end
 
+  def test_english_course_has_separate_folders_and_password
+    assert generate.last.success?
+    second_path = File.join(@root, 'assets/courses/medische-statistiek-2.json')
+    original = File.binread(second_path)
+    slug = 'data-management-and-statistical-software'
+    _, stderr, status = Open3.capture3({ 'COURSE_PASSWORD' => 'english-course-password' }, RbConfig.ruby, @script, slug)
+    assert status.success?, stderr
+    payload = JSON.parse(File.read(File.join(@root, 'assets/courses', "#{slug}.json")))
+    folders = decrypt(payload, 'english-course-password').fetch('folders')
+    assert_equal ['Introduction to R', 'Data Management', 'Assignments', 'Slides', 'Sample exams', 'Formula sheet'], folders.map { |f| f.fetch('name') }
+    assert_raises(OpenSSL::Cipher::CipherError) { decrypt(payload, 'test-password') }
+    assert_equal original, File.binread(second_path)
+  end
+
   def test_symlink_is_rejected_without_overwriting_bundle
     assert generate.last.success?
     output = File.join(@root, 'assets/courses/medische-statistiek-2.json')

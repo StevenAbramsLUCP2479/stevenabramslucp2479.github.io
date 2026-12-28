@@ -3,6 +3,21 @@
   'use strict';
   const root = document.getElementById('course');
   if (!root) return;
+  const messages = root.lang === 'en' ? {
+    opening: 'Opening course…',
+    empty: 'No files are available yet.',
+    opened: 'Course opened. Select a folder to view the material.',
+    network: 'The course material could not be loaded. Please try again.',
+    unsupported: 'Open this page via HTTPS or localhost in a recent browser.',
+    failed: 'The password is incorrect or the course material could not be opened.'
+  } : {
+    opening: 'Cursus openen…',
+    empty: 'Er zijn nog geen bestanden beschikbaar.',
+    opened: 'Cursus geopend. Kies een map om het materiaal te bekijken.',
+    network: 'Het cursusmateriaal kon niet worden geladen. Probeer het opnieuw.',
+    unsupported: 'Open deze pagina via HTTPS of localhost in een recente browser.',
+    failed: 'Het wachtwoord is onjuist of het cursusmateriaal kon niet worden geopend.'
+  };
   const form = document.getElementById('course-login');
   const password = document.getElementById('course-password');
   const status = document.getElementById('course-status');
@@ -27,7 +42,7 @@
     event.preventDefault();
     const submit = form.querySelector('button');
     submit.disabled = true;
-    status.textContent = 'Cursus openen…';
+    status.textContent = messages.opening;
     try {
       if (!window.crypto || !crypto.subtle) throw new Error('unsupported');
       let payload;
@@ -48,7 +63,7 @@
         const children = folder.folders || [];
         if (!folder.files.length && !children.length) {
           const empty = document.createElement('p');
-          empty.textContent = 'Er zijn nog geen bestanden beschikbaar.';
+          empty.textContent = messages.empty;
           details.append(empty);
         } else if (folder.files.length) {
           const list = document.createElement('ul');
@@ -72,11 +87,11 @@
       password.value = '';
       form.hidden = true;
       content.hidden = false;
-      status.textContent = 'Cursus geopend. Kies een map om het materiaal te bekijken.';
+      status.textContent = messages.opened;
       document.getElementById('course-logout').focus();
     } catch (error) {
       lock();
-      status.textContent = error.message === 'network' ? 'Het cursusmateriaal kon niet worden geladen. Probeer het opnieuw.' : error.message === 'unsupported' ? 'Open deze pagina via HTTPS of localhost in een recente browser.' : 'Het wachtwoord is onjuist of het cursusmateriaal kon niet worden geopend.';
+      status.textContent = error.message === 'network' ? messages.network : error.message === 'unsupported' ? messages.unsupported : messages.failed;
       password.focus();
     } finally { submit.disabled = false; }
   });
