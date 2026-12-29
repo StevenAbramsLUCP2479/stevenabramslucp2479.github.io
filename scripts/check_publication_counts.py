@@ -14,6 +14,7 @@ class Records(HTMLParser):
         self.chart = Counter()
         self.in_card = False
         self.urls = []
+        self.text = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -27,11 +28,15 @@ class Records(HTMLParser):
             self.urls.append(attrs['href'])
             self.in_card = False
 
+    def handle_data(self, data):
+        self.text.append(data)
+
 
 def check(root):
     summary = (root / 'publications/index.html').read_text()
     graph = Records()
     graph.feed(summary)
+    summary_text = "".join(graph.text)
     actual = Counter()
     assert 'id="corrections"' not in summary, "Corrections section on main page"
     assert 'id="accepted-papers"' not in summary, "Accepted section on main page"
@@ -58,11 +63,11 @@ def check(root):
               'books': 'book chapters', 'conferences': 'conference papers/abstracts',
               'additional': 'additional publications'}
     for category, label in labels.items():
-        match = re.search(r'(\d+) ' + re.escape(label), summary)
+        match = re.search(r'(\d+) ' + re.escape(label), summary_text)
         assert match and int(match[1]) == totals[category], f'Summary mismatch: {category}'
-    match = re.search(r'(\d+) dissertations', summary)
+    match = re.search(r'(\d+) dissertations', summary_text)
     assert match and int(match[1]) == totals['dissertations'] + totals['own_dissertation'], 'Dissertation summary mismatch'
-    match = re.search(r'giving (?:a total of )?(\d+) published or accepted journal papers', summary)
+    match = re.search(r'giving (?:a total of )?(\d+) published or accepted journal papers', summary_text)
     if totals['accepted']:
         assert match and int(match[1]) == totals['manuscripts'] + totals['accepted'], 'Accepted total mismatch'
     chart_categories = set(labels) | {'dissertations', 'own_dissertation'}
