@@ -86,6 +86,31 @@ class SyncTests(unittest.TestCase):
         source["contributors"]["contributor"] = None
         self.assertNotIn("doi", importer.metadata(source))
 
+    def test_journal_names_are_normalized_in_venue_and_citation(self):
+        for canonical in importer.JOURNAL_NAMES.values():
+            with self.subTest(journal=canonical):
+                source = work()
+                source["journal-title"]["value"] = "  " + canonical.upper().replace("'", "’") + "  "
+                data = importer.metadata(source)
+                self.assertEqual(data["venue"], importer.safe(canonical))
+                self.assertIn(f"<i>{importer.safe(canonical)}</i>", data["citation"])
+        self.assertEqual(importer.journal_name("PLOS ONE"), "PLOS ONE")
+        self.assertEqual(importer.journal_name("An Unlisted Journal"), "An Unlisted Journal")
+
+    def test_normalized_journal_survives_refresh_and_preserves_curated_citation(self):
+        source = work()
+        source["journal-title"]["value"] = "EPIDEMICS"
+        self.sync([source])
+        path = next(self.directory.glob("*.md"))
+        data, body = importer.read_record(path)
+        data["citation"] = "Curated authors. <i>Epidemics</i>. 56, 100925."
+        path.write_text(importer.render(data, body))
+        source["journal-title"]["value"] = "epidemics"
+        self.assertEqual(self.sync([source])[0], 0)
+        result, _ = importer.read_record(path)
+        self.assertEqual(result["venue"], "Epidemics")
+        self.assertEqual(result["citation"], data["citation"])
+
     def test_missing_or_ignored_upstream_work_never_deletes_local_records(self):
         self.sync([work()])
         before = self.files()

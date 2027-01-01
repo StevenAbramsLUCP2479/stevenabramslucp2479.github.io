@@ -19,6 +19,12 @@ ORCID = "0000-0001-7353-9304"
 API = f"https://pub.orcid.org/v3.0/{ORCID}"
 CATEGORIES = {"journal-article": "manuscripts", "preprint": "preprints",
               "book-chapter": "books", "conference-paper": "conferences"}
+JOURNAL_NAMES = {name.casefold(): name for name in (
+    "Archives of Public Health", "Discover Sustainability", "Epidemics",
+    "Global Health Research and Policy", "International Journal of Nursing Studies",
+    "Journal of Crohn's and Colitis", "PLOS Neglected Tropical Diseases",
+    "Expert Systems with Applications",
+)}
 
 
 def value(obj):
@@ -27,6 +33,11 @@ def value(obj):
 
 def clean(text):
     return " ".join(html.unescape(str(text)).split())
+
+
+def journal_name(text):
+    name = clean(text)
+    return JOURNAL_NAMES.get(name.replace("’", "'").casefold(), name)
 
 
 def safe(text):
@@ -88,7 +99,7 @@ def metadata(work):
         return None
     stamp = date(int(year), int(month or 1), int(day or 1)).isoformat()
     precision = "day" if day else "month" if month else "year"
-    venue = clean(value(work.get("journal-title"))) or ("Preprint" if category == "preprints" else "")
+    venue = journal_name(value(work.get("journal-title"))) or ("Preprint" if category == "preprints" else "")
     identifiers = (work.get("external-ids") or {}).get("external-id") or []
     dois = sorted({doi_key(item["external-id-value"]) for item in identifiers
                    if item.get("external-id-type") == "doi"

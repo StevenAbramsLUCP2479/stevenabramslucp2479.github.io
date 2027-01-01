@@ -4,10 +4,10 @@ title: Comparative experimental assessment of locally manufactured and commercia
 category: manuscripts
 date: '2026-01-01'
 date_precision: year
-venue: Discover sustainability
+venue: Discover Sustainability
 citation: BALUME BADERHA, Sylvain; BIJNENS, Luc; ABRAMS, Steven; Banza Wa Banza, Bonaventure; DEFERME,
   Wim. (2026). Comparative experimental assessment of locally manufactured and commercial solar cookers
-  under outdoor conditions in Lubumbashi, Democratic Republic of the Congo. <i>Discover sustainability</i>.
+  under outdoor conditions in Lubumbashi, Democratic Republic of the Congo. <i>Discover Sustainability</i>.
 doi: 10.1007/s43621-026-05004-9
 paperurl: https://hdl.handle.net/1942/51064
 collection: publications
