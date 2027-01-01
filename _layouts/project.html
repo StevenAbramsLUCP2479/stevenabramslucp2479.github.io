@@ -13,11 +13,13 @@ layout: single
 <p>{{ paragraph | escape }}</p>
 {% endfor %}
 
+{% if project.links and project.links.size > 0 %}
 <h2>Related publications</h2>
 <ul>
 {% for resource in project.links %}
   <li><a href="{% if resource.url contains '://' %}{{ resource.url }}{% else %}{{ resource.url | relative_url }}{% endif %}">{{ resource.label | escape }}</a></li>
 {% endfor %}
 </ul>
+{% endif %}
 
 {{ content }}

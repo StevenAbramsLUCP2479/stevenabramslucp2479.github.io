@@ -3,10 +3,27 @@
 # https://www.uantwerpen.be/en/staff/steven-abrams/research/
 # Research summary: https://research.kuleuven.be/portal/en/project/3M260702
 - title: MATIMPOX
-  url: https://research.kuleuven.be/portal/en/project/3M260702
-  summary: Investigating how maternal antibodies against mpox are transferred to infants through the
-    placenta and breast milk, combining laboratory research and mathematical modelling to inform
-    maternal vaccination strategies.
+  id: matimpox
+  details_url: /projects/matimpox/
+  summary: Investigating how maternal antibodies against mpox pass to infants through the placenta and
+    breast milk and may protect them against infection, to inform maternal vaccination strategies.
+  details:
+  - >-
+    MATIMPOX (Maternal Immunity to Mpox: Mechanisms and Determinants of Antibody Transfer and Infant
+    Protection) investigates whether immunity acquired through maternal mpox infection or vaccination
+    can protect infants. The research focuses on antibody transfer during pregnancy through the
+    placenta and after birth through breast milk, including how efficiently antibodies are transferred
+    and how long protection may last.
+  - >-
+    The project studies blood and breast-milk samples from mothers and infants in the Democratic
+    Republic of the Congo. Laboratory analyses, animal experiments and mathematical modelling will
+    be combined to investigate the mechanisms of antibody transfer and infant protection. The aim
+    is to inform evidence-based maternal vaccination strategies; the protective effects remain
+    research questions to be evaluated.
+  - >-
+    This collaboration brings together the University of Antwerp, the Institute of Tropical Medicine,
+    KU Leuven, Hasselt University, the University of Kinshasa and the Institut National de Recherche
+    Biomédicale (INRB). Steven Abrams participates as a co-investigator at Hasselt University.
   role: Co-investigator
   period: 2027–2030
   funding: FWO Junior Fundamental Research Project · G062527N

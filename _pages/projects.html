@@ -15,7 +15,7 @@ author_profile: true
   {% if project.period %}<p class="project-card__meta"><strong>Project period:</strong> {{ project.period }}</p>{% endif %}
   {% if project.funding %}<p class="project-card__meta">{{ project.funding }}</p>{% endif %}
   {% if project.details_url %}
-  <p><a href="{{ project.details_url | relative_url }}">Read the research summary and related publications<span class="sr-only"> for {{ project.title }}</span></a></p>
+  <p><a href="{{ project.details_url | relative_url }}">Read the research summary{% if project.links and project.links.size > 0 %} and related publications{% endif %}<span class="sr-only"> for {{ project.title }}</span></a></p>
   {% elsif project.links %}
   {% if project.links_heading %}<h3>{{ project.links_heading }}</h3>{% endif %}
   <ul>
