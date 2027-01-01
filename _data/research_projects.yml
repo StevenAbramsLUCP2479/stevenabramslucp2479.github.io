@@ -1,25 +1,15 @@
 # Roles: existing CV, pp. 15–16. Project periods: institutional profiles.
 # https://www.uhasselt.be/en/who-is-who/steven-abrams
 # https://www.uantwerpen.be/en/staff/steven-abrams/research/
-# FWO award list, pp. 5–6; English title and research summary: KU Leuven project 3M260702.
-- title: 'MATIMPOX — Maternal Immunity to Mpox: Mechanisms and Determinants of Antibody Transfer and Infant Protection'
-  summary: >-
-    Studying how antibodies generated after mpox infection or vaccination pass from mothers to
-    infants through the placenta and breast milk, and how they may protect infants against mpox.
-    The project combines analyses of samples from mothers and infants in the Democratic Republic
-    of the Congo with animal experiments and mathematical modelling to inform maternal vaccination
-    strategies. Partners include the University of Antwerp, the Institute of Tropical Medicine,
-    KU Leuven, Hasselt University, the University of Kinshasa and the Institut National de
-    Recherche Biomédicale (INRB).
-  role: Co-investigator (Hasselt University)
-  period: 1 January 2027–31 December 2030
-  funding: FWO Junior Fundamental Research Project · G062527N · UHasselt allocation €291,600
-  links_heading: Project information
-  links:
-  - label: 'FWO funding award — junior research projects 2026 (PDF, pp. 5–6)'
-    url: https://fwo.be/media/wp5hglpa/resultaten-onderzoeksprojecten-junior-2026.pdf#page=5
-  - label: MATIMPOX research summary (KU Leuven)
-    url: https://research.kuleuven.be/portal/en/project/3M260702
+# Research summary: https://research.kuleuven.be/portal/en/project/3M260702
+- title: MATIMPOX
+  url: https://research.kuleuven.be/portal/en/project/3M260702
+  summary: Investigating how maternal antibodies against mpox are transferred to infants through the
+    placenta and breast milk, combining laboratory research and mathematical modelling to inform
+    maternal vaccination strategies.
+  role: Co-investigator
+  period: 2027–2030
+  funding: FWO Junior Fundamental Research Project · G062527N
 - title: ESCAPE
   url: https://www.escapepandemics.com/
   summary: Combining epidemic data and models to support scalable, evidence-driven pandemic response plans
