@@ -234,6 +234,8 @@ body { max-width:860px; margin:2rem auto; padding:0 1.25rem; }
 <h1 class="title">Oefeningen Wetenschappelijke Vorming:
 Medische statistiek 2</h1>
 </header>
+<p>Deze pagina bevat 10 meerkeuzevragen en 25 open vragen, aansluitend bij de vraagstelling en onderwerpen van voorbeeldexamens 3 en 4. De casussen en modeluitvoer zijn fictief en opgesteld als oefenmateriaal. Alle gegevens die nodig zijn om de vragen op te lossen, staan op deze pagina.</p>
+<p>Rond (tussen)uitkomsten af tot op drie cijfers na de komma. Indien er niets anders vermeld staat, gebruik dan significantieniveau 5%. De functie log staat voor de natuurlijke logaritme. Punten in de modeluitvoer en tabellen zijn decimaaltekens.</p>
 <nav class="exercise-tabs" role="tablist" aria-label="Type vragen">
 <a id="tab-meerkeuzevragen" role="tab" href="#meerkeuzevragen" aria-controls="meerkeuzevragen" aria-selected="true">Meerkeuzevragen</a>
 <a id="tab-open-vragen" role="tab" href="#open-vragen" aria-controls="open-vragen" aria-selected="false">Open
@@ -243,15 +245,257 @@ oefeningen</a>
 </nav>
 <section id="meerkeuzevragen" class="exercise-page" role="tabpanel" aria-labelledby="tab-meerkeuzevragen">
 <h2>Meerkeuzevragen</h2>
-<p>Oefeningen worden binnenkort beschikbaar gesteld.</p>
+<p>Gegeven volgende meerkeuzevragen. Bij deze vragen is er telkens juist één oplossing. Geef telkens de letter van de gekozen oplossing.</p>
+<div id="meerkeuzevraag-1" class="question">
+<p><strong>Meerkeuzevraag 1</strong></p>
+<p>Een onderzoeker bestudeert het lineaire verband tussen leeftijd (in jaren) en de systolische bloeddruk (in mmHg) bij 180 patiënten. De geschatte regressiecoëfficiënt voor leeftijd is 0.600, met 95% betrouwbaarheidsinterval [0.200; 1.000]. De determinatiecoëfficiënt R² bedraagt 0.120. Je mag ervan uitgaan dat aan alle modelveronderstellingen is voldaan. Welke van de volgende uitspraken is correct?</p>
+<p>A. Bij elke individuele patiënt neemt de bloeddruk met exact 0.600 mmHg toe wanneer deze één jaar ouder wordt.</p>
+<p>B. Het model verklaart 88% van de totale variatie in systolische bloeddruk.</p>
+<p>C. Er is op significantieniveau 5% een statistisch significant positief lineair verband tussen leeftijd en systolische bloeddruk.</p>
+<p>D. Het betrouwbaarheidsinterval bevat de bloeddrukwaarden van 95% van de patiënten.</p>
+</div>
+<div id="meerkeuzevraag-2" class="question">
+<p><strong>Meerkeuzevraag 2</strong></p>
+<p>In een enkelvoudig lineair regressiemodel met intercept wordt H₀: β = 0 getoetst tegenover H₁: β &gt; 0. De geschatte helling is positief. De tweezijdige t-toets in de modeluitvoer geeft een p-waarde van 0.032. Welke van onderstaande beweringen is correct?</p>
+<p>A. De eenzijdige p-waarde bedraagt 0.064.</p>
+<p>B. De eenzijdige p-waarde bedraagt 0.016.</p>
+<p>C. De globale F-toets geeft rechtstreeks de eenzijdige p-waarde 0.016.</p>
+<p>D. Op significantieniveau 5% kan de nulhypothese niet verworpen worden.</p>
+</div>
+<div id="meerkeuzevraag-3" class="question">
+<p><strong>Meerkeuzevraag 3</strong></p>
+<p>Voor eenzelfde covariatenpatroon geeft een lineair regressiemodel een 95% betrouwbaarheidsinterval voor de gemiddelde respons en een 95% predictie-interval voor de respons van één nieuwe patiënt. Welke van de volgende uitspraken is correct?</p>
+<p>A. Het predictie-interval is smaller omdat het slechts over één patiënt gaat.</p>
+<p>B. Beide intervallen hebben noodzakelijk dezelfde breedte.</p>
+<p>C. Het betrouwbaarheidsinterval houdt ook rekening met de individuele storingsterm van de nieuwe patiënt.</p>
+<p>D. Het predictie-interval is breder omdat het ook rekening houdt met de individuele variatie rond de regressielijn.</p>
+</div>
+<div id="meerkeuzevraag-4" class="question">
+<p><strong>Meerkeuzevraag 4</strong></p>
+<p>Een logistisch regressiemodel beschrijft de kans op heropname binnen 30 dagen (1 = heropname; 0 = geen heropname). Voor geslacht (1 = vrouw; 0 = man) bedraagt de geschatte coëfficiënt −0.693. Welke van de volgende uitspraken is correct, gegeven dat de andere covariaten in het model zitten?</p>
+<p>A. De odds op heropname bij vrouwen zijn ongeveer de helft van die bij mannen.</p>
+<p>B. De kans op heropname bij vrouwen is steeds exact de helft van die bij mannen.</p>
+<p>C. De odds op heropname bij mannen zijn ongeveer de helft van die bij vrouwen.</p>
+<p>D. Vrouwen hebben een 69.3 procentpunten lagere kans op heropname dan mannen.</p>
+</div>
+<div id="meerkeuzevraag-5" class="question">
+<p><strong>Meerkeuzevraag 5</strong></p>
+<p>In een logistisch regressiemodel wordt een factor met vier categorieën opgenomen met behulp van drie indicatorvariabelen. Men vergelijkt dit model met het geneste model zonder deze factor. Alle overige covariaten en de gebruikte patiënten zijn identiek. Het verschil in residuele deviantie bedraagt 8.200. De kritieke waarde van de χ²-verdeling met drie vrijheidsgraden bedraagt 7.815 op significantieniveau 5%. Welke van onderstaande beweringen is correct?</p>
+<p>A. De factor kan enkel beoordeeld worden door drie afzonderlijke Wald-toetsen uit te voeren.</p>
+<p>B. De likelihood-ratiotoets heeft één vrijheidsgraad.</p>
+<p>C. De factor levert als geheel een statistisch significante bijdrage aan het model.</p>
+<p>D. Het grootste model heeft noodzakelijk de kleinste AIC, ongeacht het verschil in deviantie.</p>
+</div>
+<div id="meerkeuzevraag-6" class="question">
+<p><strong>Meerkeuzevraag 6</strong></p>
+<p>Het aantal luchtweginfecties per patiënt wordt beschreven met een Poisson-regressiemodel met log-link en log(opvolgduur) als offset. Voor vaccinatie (1 = ja; 0 = nee) bedraagt de geschatte coëfficiënt −0.223. Welke van de volgende uitspraken is correct, gegeven dat de andere covariaten in het model zitten?</p>
+<p>A. Vaccinatie hangt samen met 0.223 minder infecties per patiënt, ongeacht de opvolgduur.</p>
+<p>B. De geschatte incidentieratio voor gevaccineerde versus niet-gevaccineerde patiënten is ongeveer 0.800.</p>
+<p>C. De geschatte incidentieratio bedraagt −0.223.</p>
+<p>D. De offset krijgt een vrij te schatten regressiecoëfficiënt.</p>
+</div>
+<div id="meerkeuzevraag-7" class="question">
+<p><strong>Meerkeuzevraag 7</strong></p>
+<p>Vlak vóór het eerste geobserveerde overlijden zijn tien patiënten in leven en onder opvolging. Er overlijden twee patiënten op dat tijdstip. Vervolgens worden drie patiënten rechtsgecensureerd, vóór het volgende overlijden. Welke van de volgende uitspraken over de Kaplan–Meier-schatter is correct?</p>
+<p>A. De geschatte overlevingskans daalt bij de drie censureringen van 0.800 naar 0.500.</p>
+<p>B. Gecensureerde patiënten moeten van bij de start uit de analyse verwijderd worden.</p>
+<p>C. Vlak vóór het volgende overlijden zijn acht patiënten onder risico.</p>
+<p>D. De geschatte overlevingskans blijft na de censureringen gelijk aan 0.800.</p>
+</div>
+<div id="meerkeuzevraag-8" class="question">
+<p><strong>Meerkeuzevraag 8</strong></p>
+<p>In een Cox proportional hazards-model bedraagt de hazard ratio voor behandeling B versus behandeling A 0.650, met 95% betrouwbaarheidsinterval [0.480; 0.880]. Je mag ervan uitgaan dat aan de proportional hazards-veronderstelling is voldaan. Welke van de volgende uitspraken is correct?</p>
+<p>A. De geschatte hazard is onder behandeling B 35% lager dan onder behandeling A, bij gelijke waarden van de overige covariaten.</p>
+<p>B. De kans op overlijden binnen vijf jaar is onder behandeling B noodzakelijk 35% lager.</p>
+<p>C. Het betrouwbaarheidsinterval toont aan dat de hazards gelijk zijn.</p>
+<p>D. De mediane overleving onder behandeling B is noodzakelijk 1/0.650 keer die onder behandeling A.</p>
+</div>
+<div id="meerkeuzevraag-9" class="question">
+<p><strong>Meerkeuzevraag 9</strong></p>
+<p>Een predictiemodel wordt geëvalueerd bij 300 nieuwe patiënten. Van de 100 patiënten met een complicatie worden er 80 als hoog risico geclassificeerd. Van de 200 patiënten zonder complicatie worden er 50 als hoog risico geclassificeerd. Welke van de volgende uitspraken is correct?</p>
+<p>A. De sensitiviteit bedraagt 75%.</p>
+<p>B. De specificiteit bedraagt 80%.</p>
+<p>C. De sensitiviteit bedraagt 80% en de specificiteit bedraagt 75%.</p>
+<p>D. De positief voorspellende waarde bedraagt 80%.</p>
+</div>
+<div id="meerkeuzevraag-10" class="question">
+<p><strong>Meerkeuzevraag 10</strong></p>
+<p>Onderzoekers groeperen patiënten op basis van klinische kenmerken zonder informatie over de uitkomst te gebruiken. Daarna ontwikkelen zij een logistisch regressiemodel om een binaire uitkomst te voorspellen. Welke van onderstaande uitspraken is helemaal correct?</p>
+<p>A. Beide stappen zijn voorbeelden van gesuperviseerd leren.</p>
+<p>B. De eerste stap is ongesuperviseerd leren; bij cross-validatie van de tweede stap moeten datagestuurde voorbewerkingsstappen telkens uitsluitend op het trainingsdeel geschat worden.</p>
+<p>C. Bij leave-one-out cross-validatie wordt het model één keer geschat op alle patiënten en wordt de voorspelling bij diezelfde patiënten beoordeeld.</p>
+<p>D. Externe validatie is overbodig zodra de trainingsnauwkeurigheid hoog is.</p>
+</div>
+
 </section>
 <section id="open-vragen" class="exercise-page" role="tabpanel" aria-labelledby="tab-open-vragen">
 <h2>Open vragen</h2>
-<p>Oefeningen worden binnenkort beschikbaar gesteld.</p>
+<p>De 25 open vragen zijn gegroepeerd in vijf casussen. Gebruik bij elke vraag de gegevens en modeluitvoer van de bijbehorende casus. Toon je uitwerking en formuleer conclusies in de context van de vraag.</p>
+<h3>Casus 1 — Ontstekingswaarden na een ingreep (open vragen 1–7)</h3>
+<p>Bij 124 onafhankelijk geselecteerde patiënten wordt de CRP-concentratie (in mg/l) één dag na een ingreep onderzocht. Alle CRP-waarden zijn strikt positief. De covariaten zijn leeftijd (in jaren), duur van de ingreep (in minuten) en diabetes (1 = ja; 0 = nee). Er zijn geen ontbrekende waarden. Een model voor CRP vertoont een duidelijk toenemende spreiding van de residuen bij toenemende voorspelde waarden en een sterk scheve QQ-plot. Voor log(CRP) vertoont de residuenplot geen duidelijk patroon, is de spreiding ongeveer constant en liggen de punten van de QQ-plot ongeveer op een rechte lijn.</p>
+<pre><code>Model L: lm(log(CRP) ~ leeftijd + duur + diabetes)
+              Estimate  Std. Error  t value
+(Intercept)      0.800       0.300    2.667
+leeftijd         0.012       0.004      (A)
+duur             0.008       0.002    4.000
+diabetes         0.300       0.100    3.000
+
+Residual standard error: 0.500 on (B) degrees of freedom
+Residual sum of squares: 30.000
+Total sum of squares:    50.000
+Multiple R-squared: (C)
+F-statistic: (D) on 3 and (B) degrees of freedom</code></pre>
+<p>Voor deze casus mag je de volgende kritieke waarden gebruiken: t<sub>120;0.975</sub> = 1.980 en F<sub>3,120;0.99</sub> = 3.949. Ga voor de berekeningen uit van de weergegeven, afgeronde modeluitvoer.</p><div id="open-vraag-1" class="question">
+<p><strong>Open vraag 1</strong></p>
+<p>Welk van beide responsen, CRP of log(CRP), zou je op basis van de beschreven diagnostiek verkiezen voor een lineair regressiemodel? Motiveer je keuze in max. 5 lijnen. Leg uit welke modelveronderstellingen je hiermee beoordeelt en welke veronderstelling niet uit deze grafieken alleen kan worden afgeleid.</p>
+</div>
+<div id="open-vraag-2" class="question">
+<p><strong>Open vraag 2</strong></p>
+<p>Formuleer het statistische model dat overeenkomt met model L. Schrijf het model theoretisch neer en verklaar de gebruikte notatie. Welke veronderstellingen worden gemaakt in dit model? Leg uit.</p>
+</div>
+<div id="open-vraag-3" class="question">
+<p><strong>Open vraag 3</strong></p>
+<p>Vul (A)–(D) aan in de modeluitvoer. Toon je uitwerking voor de residuele vrijheidsgraden, de determinatiecoëfficiënt en de globale F-toetsingsgrootheid.</p>
+</div>
+<div id="open-vraag-4" class="question">
+<p><strong>Open vraag 4</strong></p>
+<p>Toets op significantieniveau 1% of minstens één van de drie covariaten bijdraagt aan de verklaring van log(CRP). Formuleer hierbij de statistische hypothesen, geef de gebruikte toetsingsgrootheid met diens verdeling onder de nulhypothese, reken de gepaste grootheden uit en neem een beslissing op basis van een beslisregel. Schrijf een duidelijke conclusie neer in woorden.</p>
+</div>
+<div id="open-vraag-5" class="question">
+<p><strong>Open vraag 5</strong></p>
+<p>Onderzoek of leeftijd een statistisch significante bijdrage levert, gegeven dat duur en diabetes in het model zitten. Formuleer de hypothesen, geef de toetsingsgrootheid en diens verdeling onder de nulhypothese en neem een beslissing. Bereken eveneens een 95% betrouwbaarheidsinterval voor de regressiecoëfficiënt van leeftijd.</p>
+</div>
+<div id="open-vraag-6" class="question">
+<p><strong>Open vraag 6</strong></p>
+<p>Geef de voorspelde gemiddelde log(CRP) voor een 60-jarige patiënt met diabetes bij wie de ingreep 90 minuten duurt. Toon je uitwerking. Bereken vervolgens de voorspelde mediane CRP onder de normale-foutenveronderstelling. Waarom geeft het eenvoudig exponentiëren van de voorspelde gemiddelde log(CRP) niet de voorspelde rekenkundige gemiddelde CRP?</p>
+</div>
+<div id="open-vraag-7" class="question">
+<p><strong>Open vraag 7</strong></p>
+<p>Voor het covariatenpatroon uit open vraag 6 bedraagt de standaardfout van de geschatte gemiddelde log(CRP) 0.120. Bereken het 95% betrouwbaarheidsinterval voor de gemiddelde log(CRP) en het 95% predictie-interval voor log(CRP) bij één nieuwe patiënt. Gebruik de residuele standaardafwijking uit model L. Verklaar het verschil in breedte en geef aan welk interval je zou gebruiken voor een individuele voorspelling.</p>
+</div>
+<h3>Casus 2 — Heropname na ontslag (open vragen 8–15)</h3>
+<p>Bij 800 patiënten wordt nagegaan of zij binnen 30 dagen na ontslag opnieuw opgenomen worden (Y = 1 bij heropname; Y = 0 anders). De opvolging is voor iedereen volledig. Men beschouwt leeftijd (in jaren), geslacht (vrouw = 1; man = 0), diabetes (1 = ja; 0 = nee) en afdeling bij ontslag (interne geneeskunde, chirurgie of geriatrie). Interne geneeskunde is de referentiecategorie. Patiënten worden onafhankelijk verondersteld.</p>
+<pre><code>Model G: glm(heropname ~ leeftijd + vrouw + diabetes + afdeling,
+             family = binomial(link = "logit"))
+                    Estimate  Std. Error
+(Intercept)           -3.800       0.600
+leeftijd               0.030       0.008
+vrouw                 -0.400       0.200
+diabetes               0.700       0.250
+afdelingchirurgie     -0.200       0.220
+afdelinggeriatrie      0.600       0.240</code></pre>
+<p>Alle hieronder vergeleken modellen zijn geschat op dezelfde 800 patiënten. De deviantie is de residuele deviantie. Het aantal parameters k omvat het intercept. Voor deze Bernoulli-modellen is AIC = deviantie + 2k.</p>
+<table><caption>Modellen zonder interacties</caption><thead><tr><th>Model</th><th>Opgenomen covariaten</th><th>Deviantie</th><th>k</th></tr></thead><tbody>
+<tr><td>G</td><td>leeftijd, vrouw, diabetes, afdeling</td><td>620.000</td><td>6</td></tr>
+<tr><td>G zonder leeftijd</td><td>vrouw, diabetes, afdeling</td><td>636.000</td><td>5</td></tr>
+<tr><td>G zonder vrouw</td><td>leeftijd, diabetes, afdeling</td><td>623.900</td><td>5</td></tr>
+<tr><td>G zonder diabetes</td><td>leeftijd, vrouw, afdeling</td><td>628.000</td><td>5</td></tr>
+<tr><td>G zonder afdeling</td><td>leeftijd, vrouw, diabetes</td><td>629.000</td><td>4</td></tr>
+</tbody></table>
+<p>Gebruik voor Wald-intervallen de kritieke waarde 1.960. Voor likelihood-ratiotoetsen op significantieniveau 5% zijn de kritieke χ²-waarden 3.841 (één vrijheidsgraad) en 5.991 (twee vrijheidsgraden).</p><div id="open-vraag-8" class="question">
+<p><strong>Open vraag 8</strong></p>
+<p>Formuleer het statistische model dat overeenkomt met model G. Schrijf het model theoretisch neer, definieer de kans op heropname en verklaar de gebruikte indicatorvariabelen en referentiecategorieën.</p>
+</div>
+<div id="open-vraag-9" class="question">
+<p><strong>Open vraag 9</strong></p>
+<p>Bereken de geschatte odds ratio voor heropname bij patiënten met diabetes ten opzichte van patiënten zonder diabetes, gegeven dat de andere covariaten in het model zitten. Bereken een 95% Wald-betrouwbaarheidsinterval en interpreteer dit in woorden. Kan deze odds ratio zonder meer als een relatief risico worden geïnterpreteerd?</p>
+</div>
+<div id="open-vraag-10" class="question">
+<p><strong>Open vraag 10</strong></p>
+<p>Bereken de geschatte odds ratio voor mannen ten opzichte van vrouwen, gegeven dat de andere covariaten in het model zitten. Bereken het bijbehorende 95% Wald-betrouwbaarheidsinterval. Toon duidelijk hoe je rekening houdt met de codering van geslacht.</p>
+</div>
+<div id="open-vraag-11" class="question">
+<p><strong>Open vraag 11</strong></p>
+<p>Geef de voorspelde kans op heropname voor een 70-jarige vrouw met diabetes die ontslagen wordt van geriatrie. Bereken eerst de lineaire voorspeller en de odds. Toon je uitwerking.</p>
+</div>
+<div id="open-vraag-12" class="question">
+<p><strong>Open vraag 12</strong></p>
+<p>Onderzoek met een likelihood-ratiotoets of afdeling als geheel een statistisch significante bijdrage levert aan model G. Formuleer de statistische hypothesen, geef de toetsingsgrootheid met diens benaderende verdeling onder de nulhypothese en neem een beslissing op basis van een beslisregel.</p>
+</div>
+<div id="open-vraag-13" class="question">
+<p><strong>Open vraag 13</strong></p>
+<p>Voer de eerste stap uit van een backward-selectieprocedure op basis van de AIC, vertrekkende van model G. Bereken de AIC voor alle vijf modellen in de tabel. Welke variabele of factor zou je in deze stap verwijderen, of zou je geen term verwijderen? Leg uit waarom een categorische factor hier als geheel wordt beoordeeld.</p>
+</div>
+<div id="open-vraag-14" class="question">
+<p><strong>Open vraag 14</strong></p>
+<p>Voer dezelfde eerste stap uit met likelihood-ratiotoetsen en een grens van 5% voor het verwijderen van een term. Vergelijk elke reductie afzonderlijk met model G. Welke beslissing neem je? Vergelijk je antwoord met open vraag 13 en leg uit waarom beide selectiecriteria niet noodzakelijk dezelfde beslissing opleveren.</p>
+</div>
+<div id="open-vraag-15" class="question">
+<p><strong>Open vraag 15</strong></p>
+<p>Een uitgebreid model voegt de interactie tussen diabetes en afdeling toe aan model G. De residuele deviantie bedraagt 611.800 en het model heeft acht parameters. De geschatte coëfficiënten zijn 0.350 voor diabetes, −0.100 voor diabetes × chirurgie en 0.800 voor diabetes × geriatrie. Toets of de interactie als geheel bijdraagt. Bereken daarna de diabetes-odds ratio afzonderlijk binnen elk van de drie afdelingen. Leg uit waarom in dit model niet één gemeenschappelijke diabetes-odds ratio volstaat.</p>
+</div>
+<h3>Casus 3 — Aantal exacerbaties (open vragen 16–18)</h3>
+<p>Bij 240 patiënten wordt het aantal exacerbaties tijdens de opvolging onderzocht. De opvolgduur varieert tussen patiënten en wordt uitgedrukt in jaren. Men past een Poisson-regressiemodel met log-link toe, met log(opvolgduur) als offset. De covariaten zijn leeftijd (in jaren), roken (1 = ja; 0 = nee) en onderhoudsbehandeling (1 = ja; 0 = nee).</p>
+<pre><code>                         Estimate  Std. Error
+(Intercept)                -1.500       0.400
+leeftijd                    0.015       0.005
+roken                       0.405       0.150
+onderhoudsbehandeling      -0.357       0.120
+
+Pearson chi-square: 472.000
+Residual degrees of freedom: 236</code></pre><div id="open-vraag-16" class="question">
+<p><strong>Open vraag 16</strong></p>
+<p>Schrijf het Poisson-regressiemodel theoretisch neer en verklaar de gebruikte notatie. Geef de voorwaardelijke verwachting en variantie van het aantal exacerbaties. Waarom wordt log(opvolgduur) opgenomen als offset en welke coëfficiënt hoort daarbij?</p>
+</div>
+<div id="open-vraag-17" class="question">
+<p><strong>Open vraag 17</strong></p>
+<p>Bereken op basis van dit model het verwachte aantal exacerbaties voor een 60-jarige roker met onderhoudsbehandeling gedurende twee jaar opvolging. Bereken eveneens de geschatte incidentieratio voor onderhoudsbehandeling versus geen onderhoudsbehandeling en een 95% Wald-betrouwbaarheidsinterval, met kritieke waarde 1.960. Interpreteer de puntschatting, gegeven dat de andere covariaten in het model zitten.</p>
+</div>
+<div id="open-vraag-18" class="question">
+<p><strong>Open vraag 18</strong></p>
+<p>Beoordeel de equidispersieveronderstelling met behulp van de verhouding van de Pearson-χ²-statistiek tot de residuele vrijheidsgraden. Welk probleem suggereert deze verhouding? Leg uit wat dit kan betekenen voor de gebruikelijke Poisson-standaardfouten en voor het interval uit open vraag 17. Noem een geschikte alternatieve modellering of correctie.</p>
+</div>
+<h3>Casus 4 — Tijd tot herval (open vragen 19–23)</h3>
+<p>Voor een illustratieve groep van twintig patiënten wordt de tijd tot herval gevolgd vanaf het einde van een behandeling. De tabel bevat alle hervallen en censureringen tot en met maand 12. Censureringen in de laatste kolom vinden strikt na het vermelde tijdstip en vóór het volgende vermelde tijdstip plaats. Er is geen censurering vóór maand 3. Gebruik de gebruikelijke veronderstelling van niet-informatieve rechtscensurering.</p>
+<table><caption>Gegevens voor de Kaplan–Meier-schatter</caption><thead><tr><th>Tijd (maanden)</th><th>Onder risico vlak vóór tijdstip</th><th>Aantal hervallen</th><th>Censureringen tot volgend tijdstip</th></tr></thead><tbody>
+<tr><td>3</td><td>20</td><td>2</td><td>3</td></tr>
+<tr><td>6</td><td>(A)</td><td>3</td><td>2</td></tr>
+<tr><td>9</td><td>(B)</td><td>2</td><td>0</td></tr>
+<tr><td>12</td><td>8</td><td>2</td><td>—</td></tr>
+</tbody></table>
+<p>In een afzonderlijke, grotere studie van 360 patiënten vergelijkt men behandeling B met behandeling A. Een ongecorrigeerde logranktoets geeft χ² = 6.400 met één vrijheidsgraad. Een Cox-model met behandeling (1 = B; 0 = A), leeftijd (jaren) en stadium (1 = gevorderd; 0 = vroeg) geeft onderstaande uitvoer.</p>
+<pre><code>                  coef  se(coef)
+behandeling     -0.511     0.180
+leeftijd         0.020     0.009
+stadium          0.693     0.210</code></pre>
+<p>De kritieke χ²-waarde met één vrijheidsgraad is 3.841 op significantieniveau 5%. Gebruik 1.960 voor 95% Wald-intervallen.</p><div id="open-vraag-19" class="question">
+<p><strong>Open vraag 19</strong></p>
+<p>Vul (A) en (B) aan. Bereken de Kaplan–Meier-schatting van de hervalvrije overlevingskans onmiddellijk na maand 3, 6, 9 en 12. Toon je uitwerking. Leg uit waarom de geschatte curve niet daalt op een tijdstip waarop alleen een censurering plaatsvindt.</p>
+</div>
+<div id="open-vraag-20" class="question">
+<p><strong>Open vraag 20</strong></p>
+<p>Bepaal de geschatte mediane hervalvrije overleving voor de illustratieve groep. Gebruik als definitie het eerste tijdstip waarop de Kaplan–Meier-schatter kleiner dan of gelijk aan 0.500 wordt. Leg uit wat rechtscensurering inhoudt en geef een voorbeeld van een situatie waarin de veronderstelling van niet-informatieve censurering twijfelachtig is.</p>
+</div>
+<div id="open-vraag-21" class="question">
+<p><strong>Open vraag 21</strong></p>
+<p>Formuleer voor de grotere studie de nulhypothese en alternatieve hypothese van de logranktoets. Geef de toetsingsgrootheid met diens benaderende verdeling onder de nulhypothese en neem een beslissing. Kun je uit de waarde 6.400 alleen afleiden welke behandeling de gunstigste overleving heeft? Motiveer je antwoord.</p>
+</div>
+<div id="open-vraag-22" class="question">
+<p><strong>Open vraag 22</strong></p>
+<p>Schrijf het Cox proportional hazards-model theoretisch neer en verklaar de gebruikte notatie. Bereken de geschatte hazard ratio voor behandeling B versus A en het bijbehorende 95% Wald-betrouwbaarheidsinterval. Interpreteer dit, gegeven dat leeftijd en stadium in het model zitten. Formuleer de proportional hazards-veronderstelling.</p>
+</div>
+<div id="open-vraag-23" class="question">
+<p><strong>Open vraag 23</strong></p>
+<p>Bereken de geschatte hazard ratio voor een 70-jarige patiënt met gevorderd stadium onder behandeling B ten opzichte van een 60-jarige patiënt met vroeg stadium onder behandeling A. Toon je uitwerking. Kan je met uitsluitend de weergegeven regressiecoëfficiënten voor beide patiënten de kans op herval binnen twee jaar berekenen? Welke bijkomende informatie heb je nodig?</p>
+</div>
+<h3>Casus 5 — Voorspelling van complicaties (open vragen 24–25)</h3>
+<p>Een model voor complicaties binnen 30 dagen wordt ontwikkeld met gegevens van 900 patiënten. Men beschikt over klinische kenmerken en over de uitkomst complicatie (ja/nee). Een volledig onafhankelijke validatieset bevat 400 patiënten. Bij een vooraf vastgelegde afkapwaarde geeft het definitieve model onderstaande classificaties. Hoog risico geldt als een positieve test.</p>
+<table><caption>Externe validatie bij 400 patiënten</caption><thead><tr><th>Classificatie</th><th>Complicatie</th><th>Geen complicatie</th></tr></thead><tbody>
+<tr><td>Hoog risico</td><td>90</td><td>70</td></tr>
+<tr><td>Laag risico</td><td>30</td><td>210</td></tr>
+</tbody></table><div id="open-vraag-24" class="question">
+<p><strong>Open vraag 24</strong></p>
+<p>Bereken de sensitiviteit, specificiteit, positief voorspellende waarde, negatief voorspellende waarde en nauwkeurigheid (accuracy) van het model. Toon telkens welke aantallen je gebruikt. Zou je verwachten dat de positief voorspellende waarde onveranderd blijft in een populatie met een veel lagere prevalentie van complicaties, bij dezelfde sensitiviteit en specificiteit? Leg uit.</p>
+</div>
+<div id="open-vraag-25" class="question">
+<p><strong>Open vraag 25</strong></p>
+<p>Onderzoekers voeren eerst een clusteranalyse uit op de klinische kenmerken zonder de uitkomst te gebruiken. Vervolgens ontwikkelen zij een logistisch regressiemodel voor complicaties met tienvoudige cross-validatie binnen de ontwikkelingsset. Leg uit welke stap ongesuperviseerd en welke stap gesuperviseerd leren is. Beschrijf hoe de tienvoudige cross-validatie verloopt en waar imputatie, standaardisatie en variabelenselectie moeten plaatsvinden om informatielekken te vermijden. Waarom mag de onafhankelijke validatieset niet gebruikt worden om de afkapwaarde of het model verder te optimaliseren als men deze set als zuivere eindbeoordeling wil behouden?</p>
+</div>
+
 </section>
 <section id="extra-oefeningen" class="exercise-page" role="tabpanel" aria-labelledby="tab-extra-oefeningen">
 <h2>Extra oefeningen</h2>
-<p>Oefeningen worden binnenkort beschikbaar gesteld.</p>
+<p>De huidige oefenreeks staat onder <a href="#meerkeuzevragen">Meerkeuzevragen</a> en <a href="#open-vragen">Open vragen</a>. Aanvullende oefeningen worden later in dit tabblad beschikbaar gesteld.</p>
 </section>
 </body>
 </html>
